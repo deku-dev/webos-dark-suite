@@ -36,7 +36,8 @@ Entry-level and mid-range LG Smart TVs (such as the **LG 55UR78006LK** with α5 
 | **Heavy MKV Startup** *(972 MB x265 FLAC + 7.8 MB fonts)* | 7.42 s | **0.40 s** (zero-copy in-RAM EBML `Attachments → Void` patch) | **18.5× faster**, 0 disk writes |
 | **Screen Saver** | 84 MB permanent Flutter resident | **0 MB** in background (2 KB dark clock bind-mount) | **−84 MB RAM** |
 | **Active Background Services** | 104 systemd services | **74 services** (`40-debloat-tune`, Chromecast & BT preserved) | **−30 bloat services** |
-| **Settings Menu** | 3–5 s laggy LG React Settings | **~77 ms** via Luna API (`Dark Settings` / `Dark Overlay` / Phone) | Instant picture/sound control |
+| **Settings Menu** | 3–5 s laggy LG React Settings / 25.5 MB web | **10.2 MB PSS** (`Dark Settings 2.0`, C + SDL2) | **2.5× less RAM**, ~77 ms Luna read |
+| **Quick Overlay & System Monitor** | ~25 MB PSS Chromium each | **8.7 MB PSS** (`Dark Overlay 2.0` & `Dark Monitor 2.0`, C + SDL2 Wayland Overlay) | True transparent overlay, **0 MB** when closed |
 
 ---
 
@@ -117,9 +118,9 @@ Entry-level and mid-range LG Smart TVs (such as the **LG 55UR78006LK** with α5 
 | **Dark Launcher 2** | `com.deku.darklauncher.native` | C + SDL2 / GLES2 | `2.3.0` | Native Home (via Home Chooser). Numeric shortcuts `0–9`, Air-Mouse & D-Pad, 9.6 MB PSS. |
 | **Dark Player 3** | `com.deku.darkplayer.native` | C + SDL2 + uMediaServer | `3.2.0` | Hardware-accelerated USB & online player, resume tracking, audio/subtitle switching, manual/auto opening skip. |
 | **Dark Cinema Native** | `com.deku.darkcinema.native` | C + SDL2 / GLES2 | `4.2.0` | Fast native catalog (10 posters/page, bookmarks, resume sync, AniLiberty + official YouTube + Internet Archive + YummyAnime). |
-| **Dark Settings** | `com.deku.darksettings` | Vanilla JS + Luna | `1.0.1` | Fullscreen TV settings (Picture, Sound, System, Accessibility — up to 50 live parameters, zero React). |
-| **Dark Overlay** | `com.deku.darkoverlay` | Vanilla JS + Luna | `1.0.1` | Transparent quick-control panel (Backlight, Picture Mode, Audio Output, Sleep Timer) with 18 s auto-hide. |
-| **Dark Monitor** | `com.deku.darkmonitor` | Vanilla JS | `1.0.0` | On-demand transparent performance HUD: CPU %, RAM, Wi-Fi/ETH Mbps, active VDEC resolution & FPS. |
+| **Dark Settings** | `com.deku.darksettings` | C + SDL2 / GLES2 | `2.0.0` | Native fullscreen TV settings (Picture, Sound, System, Accessibility — up to 50 live parameters, **10.2 MB PSS**, zero Chromium). |
+| **Dark Overlay** | `com.deku.darkoverlay` | C + SDL2 (Wayland Overlay) | `2.0.0` | Native transparent floating quick-control panel (`_WEBOS_WINDOW_TYPE_OVERLAY`, **8.7 MB PSS**, Backlight, Picture Mode, Audio Output, Sleep Timer). |
+| **Dark Monitor** | `com.deku.darkmonitor` | C + SDL2 (Wayland Overlay) | `2.0.0` | Native on-demand transparent HUD (`_WEBOS_WINDOW_TYPE_OVERLAY`, **8.7 MB PSS**): CPU %, RAM, Wi-Fi/ETH Mbps, active VDEC resolution & FPS. |
 | **Dark Episodes** | `com.deku.darkepisodes` | Vanilla JS | `1.1.0` | YummyAnime episode & voiceover selector with embedded player support. |
 | **Dark Browser** | `com.deku.darkbrowser` | Vanilla JS | `1.0.0` | Minimalist bookmarks launcher for LG Browser / TinyBrowser. |
 | **Dark Screen Saver** | `com.webos.app.screensaver` | HTML/CSS (bind-mount) | `3.0.1` | 2 KB pitch-black drifting clock replacing the 84 MB Flutter screensaver (`closeOnBackground: true`). |
@@ -207,6 +208,9 @@ python apps\dark-launcher-native\prepare.py --player
 .\apps\dark-launcher-native\build.ps1
 .\apps\dark-player-native\build.ps1
 .\apps\dark-cinema-native\build.ps1
+.\apps\dark-monitor-native\build.ps1
+.\apps\dark-overlay-native\build.ps1
+.\apps\dark-settings-native\build.ps1
 ```
 
 #### WebOS `.ipk` Packaging

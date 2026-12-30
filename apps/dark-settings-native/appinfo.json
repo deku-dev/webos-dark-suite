@@ -1,0 +1,19 @@
+{
+  "id": "com.deku.darksettings",
+  "version": "2.0.0",
+  "vendor": "Deku",
+  "type": "native",
+  "main": "dark-settings",
+  "title": "Dark Settings",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#09090B",
+  "iconColor": "#09090B",
+  "resolution": "1920x1080",
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "closeOnBackground": true,
+  "disableBackHistoryAPI": true,
+  "handlesRelaunch": true,
+  "requiredPermissions": ["application.operation"]
+}

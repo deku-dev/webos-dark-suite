@@ -1,0 +1,21 @@
+{
+  "id": "com.deku.darkoverlay",
+  "version": "2.0.0",
+  "vendor": "Deku",
+  "type": "native",
+  "main": "dark-overlay",
+  "title": "Dark Overlay",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#09090B",
+  "iconColor": "#09090B",
+  "resolution": "1920x1080",
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "closeOnBackground": true,
+  "disableBackHistoryAPI": true,
+  "defaultWindowType": "overlay",
+  "transparent": true,
+  "handlesRelaunch": true,
+  "requiredPermissions": ["application.operation"]
+}
