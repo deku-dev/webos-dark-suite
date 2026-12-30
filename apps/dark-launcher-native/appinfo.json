@@ -1,0 +1,19 @@
+{
+  "id": "com.deku.darklauncher.native",
+  "version": "2.3.0",
+  "vendor": "Deku",
+  "type": "native",
+  "main": "dark-home",
+  "title": "Dark Launcher 2",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#09090B",
+  "iconColor": "#09090B",
+  "resolution": "1920x1080",
+  "appCategory": ["home"],
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "handlesRelaunch": true,
+  "closeOnBackground": true,
+  "requiredPermissions": ["application.operation", "application.query"]
+}

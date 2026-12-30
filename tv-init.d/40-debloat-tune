@@ -1,0 +1,111 @@
+#!/bin/sh
+# 40-debloat-tune — Safe, 100% reversible webOS performance & debloat script
+# Preserves: Chromecast (mDNS/Avahi/chromecast-provisioning), SSAP Phone Remote (xinetd/ss.apiadapter),
+#            Wi-Fi, Bluetooth, Audio/Video HW, HDMI, YouTube AdFree, Dark Launcher, Dark Player, Dark Browser.
+# Removes/stops: Flutter 84MB screensaver (replaced with 2KB dark clock), Voice/AI stack,
+#                LG ThinQ/Cloud/Store/Updater daemons, AirPlay/Miracast/DLNA/Control4 SDDP,
+#                Telemetry/Crash/Ads/USB indexer/EPG, Preload manager; tunes VM swap & cache.
+
+LOG="/tmp/debloat-tune.log"
+SAVER_SRC="/var/lib/webosbrew/dark-screensaver"
+SAVER_DST="/usr/palm/applications/com.webos.app.screensaver"
+
+# 1) Immediately bind-mount ultra-lightweight dark screensaver over 84MB Flutter screensaver (0 writes to /)
+if [ -d "$SAVER_SRC" ] && [ -d "$SAVER_DST" ]; then
+    if ! grep -q "$SAVER_DST" /proc/mounts 2>/dev/null; then
+        mount --bind "$SAVER_SRC" "$SAVER_DST" 2>/dev/null
+    fi
+fi
+
+# 2) Immediately tune Linux kernel VM for snappy TV responsiveness on 1.3 GB RAM
+sysctl -w vm.swappiness=30 >/dev/null 2>&1
+sysctl -w vm.vfs_cache_pressure=150 >/dev/null 2>&1
+sysctl -w vm.dirty_background_ratio=5 >/dev/null 2>&1
+sysctl -w vm.dirty_ratio=15 >/dev/null 2>&1
+
+apply_debloat() {
+    # Wait briefly on cold boot so systemd finishes starting targets cleanly
+    if [ "$1" = "--boot" ]; then
+        sleep 25
+    fi
+
+    echo "[$(date)] Starting debloat & tune..." > "$LOG"
+
+    # A) Stop unneeded systemd services (zero reverse dependencies, Chromecast & Phone Remote untouched!)
+    SERVICES="
+        webos-sddp.service
+        preload-manager.service
+        nudge.service
+        com.webos.service.pushclient.service
+        com.webos.service.mycar.service
+        contentminer.service
+        iepg.service
+        broadcast-conf-downloader.service
+        tv-reservation-agent.service
+        rdxd.service
+        uploadd.service
+        remotelogger.service
+        crashd.service
+        faultmanager.service
+        event-monitor.service
+        service-logger.service
+        voiceconductor.service
+        voiceinput.service
+        com.webos.service.microphone.service
+        ai-inference-manager.service
+        user-context-manager.service
+        tvlinkcmdprocessor.service
+        tvlink-network-proxy.service
+        airplay-adaptor.service
+        miracast.service
+        dmr.service
+        dmost.service
+        appcasting.service
+        multiviewcontroller.service
+        ssdp-discovery-lgtv.service
+    "
+
+    for svc in $SERVICES; do
+        if systemctl is-active --quiet "$svc" 2>/dev/null; then
+            systemctl stop --no-block "$svc" >> "$LOG" 2>&1
+            echo "  stopped systemd: $svc" >> "$LOG"
+        fi
+    done
+    sleep 2
+
+    # B) Close heavy 84MB Flutter screensaver if already spawned before bind-mount
+    /usr/bin/luna-send -n 1 luna://com.webos.applicationManager/closeByAppId '{"id":"com.webos.app.screensaver"}' >/dev/null 2>&1
+    for p in $(pidof flutter-client 2>/dev/null); do
+        if tr '\0' ' ' < "/proc/$p/cmdline" 2>/dev/null | grep -q "com.webos.app.screensaver"; then
+            kill "$p" 2>/dev/null
+            echo "  killed flutter screensaver pid=$p" >> "$LOG"
+        fi
+    done
+
+    # C) Stop dynamic Luna-spawned bloat daemons (AirPlay, LG Store sdx, Updater, ThinQ Account/IoT, Voice NLP)
+    for bin in airplay sdx update accountmanager nlpmanager iot-client; do
+        PIDS=$(pidof "$bin" 2>/dev/null)
+        if [ -n "$PIDS" ]; then
+            kill $PIDS 2>/dev/null
+            echo "  killed daemon: $bin ($PIDS)" >> "$LOG"
+        fi
+    done
+
+    # D) Disable LG AirPlay & ThinQ / AI settings so iconnectivity stops polling them
+    /usr/bin/luna-send -n 1 luna://com.webos.settingsservice/setSystemSettings '{"category":"option","settings":{"airplay":"off","smartLiving":"off","aiSoundMode":"off","aiPicture":"off","aiBrightness":"off"}}' >/dev/null 2>&1
+
+    # E) Gently reclaim dropped page cache once after stopping daemons
+    sync
+    echo 1 > /proc/sys/vm/drop_caches 2>/dev/null
+
+    echo "[$(date)] Debloat complete!" >> "$LOG"
+    free -m >> "$LOG" 2>&1
+}
+
+if [ "$1" = "--now" ]; then
+    apply_debloat
+else
+    # Run detached during boot so init.d never blocks TV startup
+    ( apply_debloat --boot ) </dev/null >/dev/null 2>&1 &
+fi
+exit 0

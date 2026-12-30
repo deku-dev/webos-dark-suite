@@ -1,0 +1,16 @@
+<!doctype html><html lang="uk"><meta charset="utf-8">
+<style>
+body{background:transparent;font:23px sans-serif;color:white;margin:0}
+main{position:absolute;top:56px;right:72px;width:430px;padding:28px 34px;background:rgba(12,13,22,.94);border-radius:22px}
+h1{font-size:25px;letter-spacing:3px;margin:0 0 24px}
+section{padding:13px 0;border-top:1px solid #3a3a48;color:#babaca}
+b{display:block;color:white;margin-top:6px;font-size:25px}
+button{float:right;color:white;font-size:24px;background:none;border:0}
+progress{width:100%;height:9px;accent-color:#a69afd}footer{font-size:19px;color:#a69afd;margin-top:12px}
+</style>
+<main><button aria-label="Закрити">×</button><h1>DARK MONITOR</h1>
+<section>Процесор<b id="cpu">Вимірюю…</b><progress id="load" max="100"></progress></section>
+<section>ОЗП · зайнято / усього<b id="ram">—</b><progress id="mem"></progress></section>
+<section>Мережа · Wi-Fi + Ethernet<b id="net">—</b></section>
+<section>Відеовихід MAIN<b id="video">—</b></section>
+<footer id="note"></footer></main><script src="monitor.js"></script></html>

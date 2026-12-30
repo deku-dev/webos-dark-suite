@@ -1,0 +1,1035 @@
+{
+  "picture": {
+    "ok": true,
+    "group": "picture",
+    "label": "Зображення",
+    "items": [
+      {
+        "key": "pictureMode",
+        "label": "Режим зображення",
+        "value": "expert2",
+        "type": "select",
+        "options": [
+          {
+            "value": "vivid",
+            "label": "Яскравий"
+          },
+          {
+            "value": "normal",
+            "label": "Стандарт"
+          },
+          {
+            "value": "eco",
+            "label": "Еко"
+          },
+          {
+            "value": "cinema",
+            "label": "Кіно"
+          },
+          {
+            "value": "sports",
+            "label": "Спорт"
+          },
+          {
+            "value": "game",
+            "label": "Ігри"
+          },
+          {
+            "value": "filmMaker",
+            "label": "Filmmaker"
+          },
+          {
+            "value": "expert1",
+            "label": "Експерт 1"
+          },
+          {
+            "value": "expert2",
+            "label": "Експерт 2"
+          }
+        ]
+      },
+      {
+        "key": "backlight",
+        "label": "Підсвітка",
+        "value": 100,
+        "type": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "contrast",
+        "label": "Контрастність",
+        "value": 80,
+        "type": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "brightness",
+        "label": "Яскравість",
+        "value": 39,
+        "type": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "sharpness",
+        "label": "Чіткість",
+        "value": 10,
+        "type": "range",
+        "min": 0,
+        "max": 50,
+        "step": 1
+      },
+      {
+        "key": "color",
+        "label": "Насиченість",
+        "value": 50,
+        "type": "range",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "key": "tint",
+        "label": "Відтінок",
+        "value": 0,
+        "type": "range",
+        "min": -50,
+        "max": 50,
+        "step": 1
+      },
+      {
+        "key": "energySaving",
+        "label": "Енергозбереження",
+        "value": "auto",
+        "type": "select",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Автоматично"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "min",
+            "label": "Мінімальне"
+          },
+          {
+            "value": "med",
+            "label": "Середнє"
+          },
+          {
+            "value": "max",
+            "label": "Максимальне"
+          }
+        ]
+      },
+      {
+        "key": "eyeComfortMode",
+        "label": "Зменшення синього світла",
+        "value": "on",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "motionEyeCare",
+        "label": "Комфорт для очей під час руху",
+        "value": "on",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          }
+        ]
+      },
+      {
+        "key": "whiteBalanceColorTemperature",
+        "label": "Баланс білого",
+        "value": "warm2",
+        "type": "select",
+        "options": [
+          {
+            "value": "cool",
+            "label": "Холодний"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "warm1",
+            "label": "Теплий 1"
+          },
+          {
+            "value": "warm2",
+            "label": "Теплий 2"
+          },
+          {
+            "value": "warm3",
+            "label": "Теплий 3"
+          }
+        ]
+      },
+      {
+        "key": "gamma",
+        "label": "Гама",
+        "value": "high2",
+        "type": "select",
+        "options": [
+          {
+            "value": "low",
+            "label": "1.9"
+          },
+          {
+            "value": "medium",
+            "label": "2.2"
+          },
+          {
+            "value": "high1",
+            "label": "2.4"
+          },
+          {
+            "value": "high2",
+            "label": "BT.1886"
+          }
+        ]
+      },
+      {
+        "key": "colorGamut",
+        "label": "Колірне охоплення",
+        "value": "auto",
+        "type": "select",
+        "options": [
+          {
+            "value": "auto",
+            "label": "Автоматично"
+          },
+          {
+            "value": "native",
+            "label": "Власне"
+          }
+        ]
+      },
+      {
+        "key": "dynamicContrast",
+        "label": "Динамічна контрастність",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          }
+        ]
+      },
+      {
+        "key": "dynamicColor",
+        "label": "Динамічний колір",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          },
+          {
+            "value": "user",
+            "label": "Власні параметри"
+          }
+        ]
+      },
+      {
+        "key": "superResolution",
+        "label": "Суперроздільність",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          }
+        ]
+      },
+      {
+        "key": "noiseReduction",
+        "label": "Зменшення шуму",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          },
+          {
+            "value": "auto",
+            "label": "Автоматично"
+          }
+        ]
+      },
+      {
+        "key": "mpegNoiseReduction",
+        "label": "Зменшення шуму MPEG",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          },
+          {
+            "value": "auto",
+            "label": "Автоматично"
+          }
+        ]
+      },
+      {
+        "key": "smoothGradation",
+        "label": "Плавні переходи кольорів",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          }
+        ]
+      },
+      {
+        "key": "filmMakerMode",
+        "label": "Автоматичний Filmmaker Mode",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "aspectRatio",
+        "label": "Формат екрана",
+        "value": "16x9",
+        "type": "select",
+        "options": [
+          {
+            "value": "16x9",
+            "label": "16:9"
+          },
+          {
+            "value": "original",
+            "label": "Оригінальний"
+          },
+          {
+            "value": "full_wide",
+            "label": "На весь екран"
+          },
+          {
+            "value": "4x3",
+            "label": "4:3"
+          },
+          {
+            "value": "14x9",
+            "label": "14:9"
+          },
+          {
+            "value": "zoom",
+            "label": "Масштаб"
+          },
+          {
+            "value": "cinema_zoom",
+            "label": "Масштаб кіно"
+          }
+        ]
+      }
+    ]
+  },
+  "sound": {
+    "ok": true,
+    "group": "sound",
+    "label": "Звук",
+    "items": [
+      {
+        "key": "soundOutput",
+        "label": "Вихід звуку",
+        "value": "tv_speaker",
+        "type": "select",
+        "options": [
+          {
+            "value": "tv_speaker",
+            "label": "Динаміки ТВ"
+          },
+          {
+            "value": "external_optical",
+            "label": "Оптичний вихід"
+          },
+          {
+            "value": "external_arc",
+            "label": "HDMI ARC"
+          },
+          {
+            "value": "bt_soundbar",
+            "label": "Bluetooth"
+          }
+        ]
+      },
+      {
+        "key": "soundMode",
+        "label": "Режим звуку",
+        "value": "standard",
+        "type": "select",
+        "options": [
+          {
+            "value": "aiSoundPlus",
+            "label": "AI Sound Pro"
+          },
+          {
+            "value": "standard",
+            "label": "Стандарт"
+          },
+          {
+            "value": "movie",
+            "label": "Кіно"
+          },
+          {
+            "value": "news",
+            "label": "Новини"
+          },
+          {
+            "value": "sports",
+            "label": "Спорт"
+          },
+          {
+            "value": "music",
+            "label": "Музика"
+          },
+          {
+            "value": "game",
+            "label": "Ігри"
+          }
+        ]
+      },
+      {
+        "key": "audioBalance",
+        "label": "Баланс лівого й правого каналів",
+        "value": 0,
+        "type": "range",
+        "min": -50,
+        "max": 50,
+        "step": 1
+      },
+      {
+        "key": "autoVolume",
+        "label": "Вирівнювання гучності",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "clearVoice",
+        "label": "Чіткість голосу",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "level1",
+            "label": "Рівень 1"
+          },
+          {
+            "value": "level2",
+            "label": "Рівень 2"
+          },
+          {
+            "value": "level3",
+            "label": "Рівень 3"
+          }
+        ]
+      },
+      {
+        "key": "virtualSurround",
+        "label": "Об’ємний звук",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "avSyncBypassInput",
+        "label": "Звук без затримки",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "avSyncSpeaker",
+        "label": "Затримка динаміків ТВ",
+        "value": 0,
+        "type": "range",
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "key": "tvSetupConfiguration",
+        "label": "Розташування телевізора",
+        "value": "wall_mount",
+        "type": "select",
+        "options": [
+          {
+            "value": "stand",
+            "label": "На підставці"
+          },
+          {
+            "value": "wall_mount",
+            "label": "На стіні"
+          }
+        ]
+      },
+      {
+        "key": "tvPowerSound",
+        "label": "Звук увімкнення ТВ",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      }
+    ]
+  },
+  "system": {
+    "ok": true,
+    "group": "system",
+    "label": "Система",
+    "items": [
+      {
+        "key": "sleepTimer",
+        "label": "Таймер сну",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "10",
+            "label": "10 хв"
+          },
+          {
+            "value": "20",
+            "label": "20 хв"
+          },
+          {
+            "value": "30",
+            "label": "30 хв"
+          },
+          {
+            "value": "60",
+            "label": "60 хв"
+          },
+          {
+            "value": "90",
+            "label": "90 хв"
+          },
+          {
+            "value": "120",
+            "label": "120 хв"
+          },
+          {
+            "value": "180",
+            "label": "180 хв"
+          },
+          {
+            "value": "240",
+            "label": "240 хв"
+          }
+        ]
+      },
+      {
+        "key": "automaticStandBy",
+        "label": "Вимкнення за бездіяльності",
+        "value": "4",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "Вимкнено"
+          },
+          {
+            "value": "2",
+            "label": "2 год"
+          },
+          {
+            "value": "4",
+            "label": "4 год"
+          },
+          {
+            "value": "6",
+            "label": "6 год"
+          },
+          {
+            "value": "8",
+            "label": "8 год"
+          }
+        ]
+      },
+      {
+        "key": "autoOff15Min",
+        "label": "Вимкнення без сигналу за 15 хв",
+        "value": "on",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "autoOff2HourOnTimer",
+        "label": "Автовимкнення після запуску за таймером",
+        "value": "on",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "screenSaverTimer",
+        "label": "Затримка заставки",
+        "value": "3",
+        "type": "select",
+        "options": [
+          {
+            "value": "3",
+            "label": "3 хв"
+          },
+          {
+            "value": "10",
+            "label": "10 хв"
+          },
+          {
+            "value": "20",
+            "label": "20 хв"
+          },
+          {
+            "value": "30",
+            "label": "30 хв"
+          }
+        ]
+      },
+      {
+        "key": "standByLight",
+        "label": "Індикатор у режимі очікування",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "pointerSize",
+        "label": "Розмір курсора",
+        "value": "small",
+        "type": "select",
+        "options": [
+          {
+            "value": "small",
+            "label": "Малий"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "large",
+            "label": "Великий"
+          }
+        ]
+      },
+      {
+        "key": "pointerSpeed",
+        "label": "Швидкість курсора LG",
+        "value": "slow",
+        "type": "select",
+        "options": [
+          {
+            "value": "slow",
+            "label": "Повільно"
+          },
+          {
+            "value": "normal",
+            "label": "Звичайна"
+          },
+          {
+            "value": "fast",
+            "label": "Швидко"
+          }
+        ]
+      },
+      {
+        "key": "menuTransparency",
+        "label": "Прозорість меню LG",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "helpOnSettings",
+        "label": "Підказки в меню LG",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      }
+    ]
+  },
+  "access": {
+    "ok": true,
+    "group": "access",
+    "label": "Доступність",
+    "items": [
+      {
+        "key": "highContrast",
+        "label": "Висока контрастність меню",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "focusEmphasis",
+        "label": "Виділення фокуса",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "focusedItemEnlarged",
+        "label": "Збільшення вибраного елемента",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "audioGuidance",
+        "label": "Озвучування меню",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "audioGuidanceVolume",
+        "label": "Гучність озвучування",
+        "value": "medium",
+        "type": "select",
+        "options": [
+          {
+            "value": "veryLow",
+            "label": "Дуже низький"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          },
+          {
+            "value": "veryHigh",
+            "label": "Дуже високий"
+          }
+        ]
+      },
+      {
+        "key": "audioGuidanceSpeed",
+        "label": "Швидкість озвучування",
+        "value": "fast",
+        "type": "select",
+        "options": [
+          {
+            "value": "veryFast",
+            "label": "Дуже швидко"
+          },
+          {
+            "value": "fast",
+            "label": "Швидко"
+          },
+          {
+            "value": "medium",
+            "label": "Звичайна"
+          },
+          {
+            "value": "slow",
+            "label": "Повільно"
+          },
+          {
+            "value": "verySlow",
+            "label": "Дуже повільно"
+          }
+        ]
+      },
+      {
+        "key": "audioGuidancePitch",
+        "label": "Висота голосу",
+        "value": "medium",
+        "type": "select",
+        "options": [
+          {
+            "value": "veryLow",
+            "label": "Дуже низький"
+          },
+          {
+            "value": "low",
+            "label": "Низький"
+          },
+          {
+            "value": "medium",
+            "label": "Середній"
+          },
+          {
+            "value": "high",
+            "label": "Високий"
+          },
+          {
+            "value": "veryHigh",
+            "label": "Дуже високий"
+          }
+        ]
+      },
+      {
+        "key": "audioDescription",
+        "label": "Аудіоопис",
+        "value": "off",
+        "type": "select",
+        "options": [
+          {
+            "value": "on",
+            "label": "Увімкнено"
+          },
+          {
+            "value": "off",
+            "label": "Вимкнено"
+          }
+        ]
+      },
+      {
+        "key": "audioDescriptionVolume",
+        "label": "Гучність аудіоопису",
+        "value": 10,
+        "type": "range",
+        "min": -15,
+        "max": 15,
+        "step": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "buttons": [
+    "UP",
+    "DOWN",
+    "LEFT",
+    "RIGHT",
+    "ENTER",
+    "BACK",
+    "HOME",
+    "MENU",
+    "EXIT",
+    "PLAY",
+    "PAUSE",
+    "STOP",
+    "REWIND",
+    "FASTFORWARD",
+    "VOLUMEUP",
+    "VOLUMEDOWN",
+    "MUTE",
+    "CHANNELUP",
+    "CHANNELDOWN",
+    "RED",
+    "GREEN",
+    "YELLOW",
+    "BLUE",
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+  ],
+  "apps": [
+    "com.deku.darklauncher",
+    "com.deku.darklauncher.native",
+    "com.deku.darksettings",
+    "com.deku.darkcinema",
+    "com.deku.darkcinema.native",
+    "com.deku.darkmonitor",
+    "com.deku.darkoverlay",
+    "com.deku.darkplayer",
+    "com.deku.darkplayer.native",
+    "com.deku.darkbrowser",
+    "youtube.leanback.v4",
+    "com.webos.app.hdmi1",
+    "com.webos.app.hdmi2",
+    "com.webos.app.hdmi3",
+    "com.webos.app.livetv",
+    "com.webos.app.miracast",
+    "com.webos.app.discovery",
+    "com.palm.app.settings",
+    "com.webos.app.self-diagnosis",
+    "org.webosbrew.hbchannel",
+    "org.webosbrew.homechooser"
+  ],
+  "skip": [
+    "$RECYCLE.BIN",
+    "System Volume Information",
+    "LOST.DIR",
+    ".Trash-1000",
+    ".Spotlight-V100",
+    ".fseventsd",
+    ".Trashes",
+    "Smart TV",
+    "lost+found"
+  ],
+  "video": [
+    ".mp4",
+    ".mkv",
+    ".webm",
+    ".mov",
+    ".m4v",
+    ".avi",
+    ".ts",
+    ".m2ts",
+    ".mpg",
+    ".mpeg",
+    ".flv",
+    ".wmv",
+    ".3gp"
+  ],
+  "audio": [
+    ".mp3",
+    ".flac",
+    ".wav",
+    ".ogg",
+    ".m4a",
+    ".aac",
+    ".opus",
+    ".wma"
+  ],
+  "image": [
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+    ".gif",
+    ".bmp"
+  ],
+  "mime": {
+    ".mp4": "video/mp4",
+    ".m4v": "video/mp4",
+    ".mkv": "video/x-matroska",
+    ".webm": "video/webm",
+    ".mov": "video/quicktime",
+    ".avi": "video/x-msvideo",
+    ".ts": "video/mp2t",
+    ".m2ts": "video/mp2t",
+    ".mpg": "video/mpeg",
+    ".mpeg": "video/mpeg",
+    ".flv": "video/x-flv",
+    ".wmv": "video/x-ms-wmv",
+    ".3gp": "video/3gpp",
+    ".mp3": "audio/mpeg",
+    ".flac": "audio/flac",
+    ".wav": "audio/wav",
+    ".ogg": "audio/ogg",
+    ".m4a": "audio/mp4",
+    ".aac": "audio/aac",
+    ".opus": "audio/opus",
+    ".wma": "audio/x-ms-wma",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".bmp": "image/bmp"
+  },
+  "sleep": [
+    "off",
+    "10",
+    "20",
+    "30",
+    "60",
+    "90",
+    "120",
+    "180",
+    "240"
+  ],
+  "sound": [
+    "tv_speaker",
+    "bt_soundbar",
+    "external_arc"
+  ],
+  "labels": {
+    "on": "Увімкнено",
+    "off": "Вимкнено",
+    "auto": "Автоматично",
+    "min": "Мінімальне",
+    "med": "Середнє",
+    "max": "Максимальне",
+    "veryLow": "Дуже низький",
+    "low": "Низький",
+    "medium": "Середній",
+    "high": "Високий",
+    "veryHigh": "Дуже високий",
+    "small": "Малий",
+    "large": "Великий",
+    "slow": "Повільно",
+    "verySlow": "Дуже повільно",
+    "fast": "Швидко",
+    "veryFast": "Дуже швидко",
+    "normal": "Стандарт",
+    "standard": "Стандарт",
+    "vivid": "Яскравий",
+    "eco": "Еко",
+    "cinema": "Кіно",
+    "sports": "Спорт",
+    "game": "Ігри",
+    "filmMaker": "Filmmaker",
+    "expert1": "Експерт 1",
+    "expert2": "Експерт 2",
+    "personalized": "Персональний",
+    "movie": "Кіно",
+    "news": "Новини",
+    "music": "Музика",
+    "aiSoundPlus": "AI Sound Pro",
+    "cool": "Холодний",
+    "warm1": "Теплий 1",
+    "warm2": "Теплий 2",
+    "warm3": "Теплий 3",
+    "native": "Власне",
+    "user": "Власні параметри",
+    "level1": "Рівень 1",
+    "level2": "Рівень 2",
+    "level3": "Рівень 3",
+    "stand": "На підставці",
+    "wall_mount": "На стіні",
+    "tv_speaker": "Динаміки ТВ",
+    "external_arc": "HDMI ARC",
+    "bt_soundbar": "Bluetooth",
+    "external_optical": "Оптичний вихід",
+    "passThrough": "Наскрізний",
+    "pcm": "PCM",
+    "16x9": "16:9",
+    "4x3": "4:3",
+    "14x9": "14:9",
+    "original": "Оригінальний",
+    "full_wide": "На весь екран",
+    "zoom": "Масштаб",
+    "cinema_zoom": "Масштаб кіно",
+    "cinemaBright": "Кіно вдома"
+  },
+  "groups": [
+    {
+      "id": "picture",
+      "label": "Зображення",
+      "categories": [
+        {
+          "category": "picture",
+          "keys": [
+            "pictureMode",
+            "backlight",
+            "contrast",
+            "brightness",
+            "sharpness",
+            "color",
+            "tint",
+            "energySaving",
+            "eyeComfortMode",
+            "motionEyeCare",
+            "colorTemperature",
+            "whiteBalanceColorTemperature",
+            "gamma",
+            "colorGamut",
+            "dynamicContrast",
+            "dynamicColor",
+            "superResolution",
+            "noiseReduction",
+            "mpegNoiseReduction",
+            "smoothGradation",
+            "realCinema",
+            "filmMakerMode",
+            "aspectRatio"
+          ],
+          "labels": {
+            "pictureMode": "Режим зображення",
+            "backlight": "Підсвітка",
+            "contrast": "Контрастність",
+            "brightness": "Яскравість",
+            "sharpness": "Чіткість",
+            "color": "Насиченість",
+            "tint": "Відтінок",
+            "energySaving": "Енергозбереження",
+            "eyeComfortMode": "Зменшення синього світла",
+            "motionEyeCare": "Комфорт для очей під час руху",
+            "colorTemperature": "Температура кольору",
+            "whiteBalanceColorTemperature": "Баланс білого",
+            "gamma": "Гама",
+            "colorGamut": "Колірне охоплення",
+            "dynamicContrast": "Динамічна контрастність",
+            "dynamicColor": "Динамічний колір",
+            "superResolution": "Суперроздільність",
+            "noiseReduction": "Зменшення шуму",
+            "mpegNoiseReduction": "Зменшення шуму MPEG",
+            "smoothGradation": "Плавні переходи кольорів",
+            "realCinema": "Режим Real Cinema",
+            "filmMakerMode": "Автоматичний Filmmaker Mode",
+            "aspectRatio": "Формат екрана"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "label": "Звук",
+      "categories": [
+        {
+          "category": "sound",
+          "keys": [
+            "soundOutput",
+            "soundMode",
+            "audioBalance",
+            "autoVolume",
+            "clearVoice",
+            "virtualSurround",
+            "avSyncBypassInput",
+            "avSyncSpeaker",
+            "soundOutputDigital",
+            "tvSetupConfiguration",
+            "tvPowerSound"
+          ],
+          "labels": {
+            "soundOutput": "Вихід звуку",
+            "soundMode": "Режим звуку",
+            "audioBalance": "Баланс лівого й правого каналів",
+            "autoVolume": "Вирівнювання гучності",
+            "clearVoice": "Чіткість голосу",
+            "virtualSurround": "Об’ємний звук",
+            "avSyncBypassInput": "Звук без затримки",
+            "avSyncSpeaker": "Затримка динаміків ТВ",
+            "soundOutputDigital": "Цифровий аудіовихід",
+            "tvSetupConfiguration": "Розташування телевізора",
+            "tvPowerSound": "Звук увімкнення ТВ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "label": "Система",
+      "categories": [
+        {
+          "category": "time",
+          "keys": [
+            "sleepTimer",
+            "automaticStandBy",
+            "autoOff15Min",
+            "autoOff2HourOnTimer"
+          ],
+          "labels": {
+            "sleepTimer": "Таймер сну",
+            "automaticStandBy": "Вимкнення за бездіяльності",
+            "autoOff15Min": "Вимкнення без сигналу за 15 хв",
+            "autoOff2HourOnTimer": "Автовимкнення після запуску за таймером"
+          }
+        },
+        {
+          "category": "option",
+          "keys": [
+            "screenSaverTimer",
+            "standByLight",
+            "pointerSize",
+            "pointerSpeed",
+            "menuTransparency",
+            "helpOnSettings"
+          ],
+          "labels": {
+            "screenSaverTimer": "Затримка заставки",
+            "standByLight": "Індикатор у режимі очікування",
+            "pointerSize": "Розмір курсора",
+            "pointerSpeed": "Швидкість курсора LG",
+            "menuTransparency": "Прозорість меню LG",
+            "helpOnSettings": "Підказки в меню LG"
+          }
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "label": "Доступність",
+      "categories": [
+        {
+          "category": "option",
+          "keys": [
+            "highContrast",
+            "focusEmphasis",
+            "focusedItemEnlarged",
+            "audioGuidance",
+            "audioGuidanceVolume",
+            "audioGuidanceSpeed",
+            "audioGuidancePitch"
+          ],
+          "labels": {
+            "highContrast": "Висока контрастність меню",
+            "focusEmphasis": "Виділення фокуса",
+            "focusedItemEnlarged": "Збільшення вибраного елемента",
+            "audioGuidance": "Озвучування меню",
+            "audioGuidanceVolume": "Гучність озвучування",
+            "audioGuidanceSpeed": "Швидкість озвучування",
+            "audioGuidancePitch": "Висота голосу"
+          }
+        },
+        {
+          "category": "sound",
+          "keys": [
+            "audioDescription",
+            "audioDescriptionVolume"
+          ],
+          "labels": {
+            "audioDescription": "Аудіоопис",
+            "audioDescriptionVolume": "Гучність аудіоопису"
+          }
+        }
+      ]
+    }
+  ]
+}

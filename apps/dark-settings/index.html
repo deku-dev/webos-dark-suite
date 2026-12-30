@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920,height=1080,initial-scale=1">
+<title>Налаштування</title>
+<link rel="stylesheet" href="style.css">
+<body>
+  <header>
+    <h1>Налаштування</h1>
+    <span id="status" role="status"></span>
+    <button id="refresh" aria-label="Оновити">
+      <svg viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-1 7M21 4v6h-6"/></svg>
+    </button>
+    <button id="exit" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </header>
+  <main>
+    <nav>
+      <button data-group="picture"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M7 21h10M12 18v3"/></svg>Зображення</button>
+      <button data-group="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></svg>Звук</button>
+      <button data-group="system"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg>Система</button>
+      <button data-group="access"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M3 8l9 1 9-1M12 9v5m-5 7 5-7 5 7"/></svg>Доступність</button>
+      <button id="lg"><svg viewBox="0 0 24 24"><path d="M9 5H4v15h15v-5M13 4h7v7M20 4 9 15"/></svg>Усі налаштування LG</button>
+    </nav>
+    <section>
+      <div class="head">
+        <button id="back" hidden aria-label="Назад"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+        <h2></h2><span id="count"></span>
+      </div>
+      <div id="rows"></div>
+      <div id="range" hidden>
+        <output for="slider"></output>
+        <div class="line">
+          <button id="minus" aria-label="Зменшити">−</button>
+          <input type="range" id="slider">
+          <button id="plus" aria-label="Збільшити">+</button>
+        </div>
+        <button id="save">Застосувати</button>
+      </div>
+    </section>
+  </main>
+  <footer><span id="hint"></span><span><b>Назад</b><span id="backHint"></span></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

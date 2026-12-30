@@ -1,0 +1,27 @@
+# Build artifacts & local tool caches
+.build/
+build/
+dark-server/target/
+**/node_modules/
+**/__pycache__/
+*.o
+*.obj
+*.class
+*.dex
+*.apk
+*.ipk
+*.idsig
+*.zip
+*.log
+
+# Private signing keys & secrets (NEVER commit)
+*.keystore
+*.jks
+ssap_key.txt
+.env
+
+# Local personal state & OS noise
+STATE.md
+NEXT_AGENT_PROMPT.md
+.DS_Store
+Thumbs.db

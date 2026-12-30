@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b11;color:#f6f6fd;font:26px sans-serif}
+#tabCinema{height:100vh;overflow:auto;padding:58px 86px}
+#tabCinema h2{font-size:46px;margin:0}
+#tabCinema small,#tabCinema p{font-size:23px}
+#tabCinema button,#tabCinema select,#tabCinema input,#tabCinema #cinEpisode,#tabCinema #cinPlay,#tabCinema #cinMore{font-size:24px;min-height:62px;padding:0 24px}
+#tabCinema :focus{outline:4px solid #c6bcff;outline-offset:4px}
+#cinTerm{flex:1;color:white;border:0;border-radius:14px}
+#cinForm{width:56%;margin:24px 0}
+#cinForm button{width:82px}
+svg{fill:none;stroke:currentColor;stroke-width:2}
+#cinFilters{display:flex;gap:14px}
+#cinFilters button{white-space:nowrap}
+#cinHistory{position:absolute;width:37%}
+#cinBrowse{position:relative}
+#cinHistory{top:77px;right:0}
+#cinResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+#tabCinema #cinResults button{padding:0;scroll-margin:50px}
+#cinResults strong{font-size:25px;white-space:nowrap;text-overflow:ellipsis;display:block}
+#cinResults .animePoster{aspect-ratio:3/4}
+#cinDetail{position:relative;padding-left:46%}
+#cinCover,#cinCover.animePoster{position:absolute;left:0;top:0;width:42%;aspect-ratio:1/1}
+#cinCover.animePoster{aspect-ratio:4/5}
+#cinDetail>.cin-line:first-child{margin-bottom:40px}
+#cinDetail p{line-height:1.42}
+#cinRemote{display:none!important}
+#cinDetail #cinStep{grid-template-columns:72px minmax(0,1fr) 72px;gap:15px}
+#cinStep #cinEpisode{margin:0}
+#tabCinema #cinFiles{font-size:23px;min-height:62px}
+#cinDetail #cinPrefs{gap:15px}
+#cinDetail #cinPrefs button{padding:0 6px}
+#cinDetail :focus{scroll-margin:35px}
+#cinDetail #cinDescription{max-height:200px;overflow:auto;white-space:pre-line}
+
+#cinResults .animePoster+strong{white-space:normal;display:-webkit-box;min-height:2.6em}
+#cinResults .animePoster~small{font-size:21px}

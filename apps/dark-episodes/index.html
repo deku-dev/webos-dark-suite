@@ -1,0 +1,27 @@
+<!doctype html><html lang="uk"><meta charset="utf-8">
+<style>
+body{background:#0b0b10;color:#f5f4ff;font:34px sans-serif;margin:0}
+main{margin:13vh auto;width:1040px}
+small,footer{color:#b6aecf;font-size:28px}
+h1{font-size:55px;margin:36px 0 52px}
+button{display:flex;justify-content:space-between;width:100%;background:#20202c;color:inherit;font:inherit;padding:28px 38px;border:0;border-radius:20px;margin:16px 0}
+button:focus{outline:none;background:#f8f7ff;color:#13121b}
+#play{justify-content:center;background:#584aa1;color:white;margin-top:36px}
+#play:focus{outline:5px solid white}
+footer{margin-top:46px}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:none;background:black}
+nav{position:fixed;top:24px;left:28px;display:flex}
+nav button{margin:0 14px 0 0;width:auto;font-size:26px;padding:18px 28px;background:#10101dd9;opacity:.52;transition:opacity .15s}
+nav button:hover,nav button:focus{opacity:1;background:#f8f7ff;color:#181726}
+[hidden]{display:none}
+</style>
+<main><small>DARK CINEMA　 /　 YUMMYANIME</small>
+<h1 id="title">Завантаження серій…</h1>
+<section hidden>
+<button id="episode">Серія<span></span></button>
+<button id="voice">Озвучка<span></span></button>
+<button id="play">▶　Дивитися</button>
+</section>
+<footer>Назад　 Повернутися до каталогу</footer></main>
+<nav hidden><button id="exit">‹ Серії</button><button id="next"></button></nav>
+<script src="episodes.js"></script></html>

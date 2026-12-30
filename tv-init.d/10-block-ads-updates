@@ -1,0 +1,59 @@
+#!/bin/sh
+# Safe webosbrew hook: block LG firmware update & ad/telemetry servers via bind-mounted /etc/hosts
+# Reversible: delete this file and reboot to restore defaults.
+
+if ! mount | grep -q ' on /etc/hosts '; then
+    cp /etc/hosts /tmp/hosts
+    mount --bind /tmp/hosts /etc/hosts
+fi
+
+MARKER="# --- LG_AD_UPDATE_BLOCK_START ---"
+if grep -q "$MARKER" /etc/hosts; then
+    exit 0
+fi
+
+cat <<'EOF' >> /etc/hosts
+
+# --- LG_AD_UPDATE_BLOCK_START ---
+# LG Firmware Update Servers
+0.0.0.0 snu.lge.com su.lge.com su-ssl.lge.com su-dev.lge.com snu-dev.lge.com nsu.lge.com lgtvonline.lge.com
+:: snu.lge.com su.lge.com su-ssl.lge.com su-dev.lge.com snu-dev.lge.com nsu.lge.com lgtvonline.lge.com
+
+# LG Ads, Recommendations, ACR & Telemetry (Safe Tier - keeps YouTube & LG Apps working)
+0.0.0.0 ad.lgappstv.com lgsmartad.com us.ad.lgsmartad.com eu.ad.lgsmartad.com kr.ad.lgsmartad.com xlgsmartad.com lgads.tv
+0.0.0.0 ads.lgtvcommon.com aic.ad.lgtvcommon.com eic.ad.lgtvcommon.com kic.ad.lgtvcommon.com
+0.0.0.0 alphonso.tv cdpbeacon.com aic.cdpbeacon.lgtvcommon.com eic.cdpbeacon.lgtvcommon.com kic.cdpbeacon.lgtvcommon.com
+0.0.0.0 rdl.lgtvcommon.com rdx2.lgtvsdp.com rdx2.nextlgsdp.com
+0.0.0.0 homeprv.com aic.homeprv.lgtvcommon.com eic.homeprv.lgtvcommon.com kic.homeprv.lgtvcommon.com
+0.0.0.0 aic.recommend.lgtvcommon.com eic.recommend.lgtvcommon.com kic.recommend.lgtvcommon.com
+0.0.0.0 nudge.lgappstv.com aic.nudge.lgtvcommon.com eic.nudge.lgtvcommon.com
+0.0.0.0 wiseconfig.com ngfts.lge.com qt2-ngfts.lge.com us.info.lgsmartad.com eu.info.lgsmartad.com
+0.0.0.0 lgad.cjpowercast.com smartclip.net smartclip.com yumenetworks.com
+:: ad.lgappstv.com lgsmartad.com us.ad.lgsmartad.com eu.ad.lgsmartad.com kr.ad.lgsmartad.com xlgsmartad.com lgads.tv
+:: ads.lgtvcommon.com aic.ad.lgtvcommon.com eic.ad.lgtvcommon.com kic.ad.lgtvcommon.com
+:: alphonso.tv cdpbeacon.com aic.cdpbeacon.lgtvcommon.com eic.cdpbeacon.lgtvcommon.com kic.cdpbeacon.lgtvcommon.com
+:: rdl.lgtvcommon.com rdx2.lgtvsdp.com rdx2.nextlgsdp.com
+:: homeprv.com aic.homeprv.lgtvcommon.com eic.homeprv.lgtvcommon.com kic.homeprv.lgtvcommon.com
+:: aic.recommend.lgtvcommon.com eic.recommend.lgtvcommon.com kic.recommend.lgtvcommon.com
+:: nudge.lgappstv.com aic.nudge.lgtvcommon.com eic.nudge.lgtvcommon.com
+:: wiseconfig.com ngfts.lge.com qt2-ngfts.lge.com us.info.lgsmartad.com eu.info.lgsmartad.com
+:: lgad.cjpowercast.com smartclip.net smartclip.com yumenetworks.com
+# --- LG_AD_UPDATE_BLOCK_END ---
+# --- WEB_AD_SPEEDUP_START ---
+# Heavy web ad & tracker JS networks (speeds up TV browser rendering without breaking sites)
+0.0.0.0 doubleclick.net g.doubleclick.net googleads.g.doubleclick.net ad.doubleclick.net stats.g.doubleclick.net
+0.0.0.0 pagead2.googlesyndication.com tpc.googlesyndication.com googlesyndication.com adservice.google.com
+0.0.0.0 www.googletagmanager.com googletagmanager.com www.google-analytics.com ssl.google-analytics.com analytics.google.com
+0.0.0.0 mc.yandex.ru an.yandex.ru yastatic.net
+0.0.0.0 connect.facebook.net pixel.facebook.com
+0.0.0.0 cdn.taboola.com trc.taboola.com widgets.outbrain.com log.outbrain.com
+0.0.0.0 static.criteo.net bid.g.doubleclick.net ib.adnxs.com acdn.adnxs.com
+0.0.0.0 jsc.mgid.com servicer.mgid.com aax.amazon-adsystem.com c.amazon-adsystem.com
+0.0.0.0 static.hotjar.com script.hotjar.com cdn.ampproject.org
+:: doubleclick.net g.doubleclick.net googleads.g.doubleclick.net ad.doubleclick.net stats.g.doubleclick.net
+:: pagead2.googlesyndication.com tpc.googlesyndication.com googlesyndication.com adservice.google.com
+:: www.googletagmanager.com googletagmanager.com www.google-analytics.com ssl.google-analytics.com analytics.google.com
+:: mc.yandex.ru an.yandex.ru connect.facebook.net pixel.facebook.com
+:: cdn.taboola.com trc.taboola.com widgets.outbrain.com static.criteo.net ib.adnxs.com jsc.mgid.com
+# --- WEB_AD_SPEEDUP_END ---
+EOF

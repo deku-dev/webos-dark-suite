@@ -1,0 +1,26 @@
+{
+  "id": "com.deku.darkbrowser",
+  "version": "1.0.0",
+  "vendor": "Deku",
+  "type": "web",
+  "main": "index.html",
+  "title": "Dark Browser",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#09090B",
+  "iconColor": "#09090B",
+  "resolution": "1920x1080",
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "handlesRelaunch": false,
+  "disableBackHistoryAPI": false,
+  "disallowScrollingInMainFrame": false,
+  "pwa": {
+    "pwaType": true,
+    "enableFourWayNavigation": true
+  },
+  "requiredPermissions": [
+    "application.operation",
+    "application.query"
+  ]
+}

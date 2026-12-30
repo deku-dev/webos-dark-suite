@@ -1,0 +1,51 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="tv.css"><body><section id="tabCinema" class="tab-pane" aria-label="Кіно">
+      <div id="cinBrowse">
+        <div class="cin-line"><h2>Кіно</h2><small>DARK CINEMA　 /　 03</small></div>
+        <form id="cinForm" class="cin-line">
+          <input type="search" maxlength="100" class="tinput" id="cinTerm" placeholder="Назва фільму або серіалу" aria-label="Назва" />
+          <button aria-label="Шукати"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+        </form>
+        <div id="cinFilters" class="cin-line">
+          <button data-kind="all" aria-pressed="true">Добірка</button>
+          <button data-kind="anime">Аніме RU</button>
+          <button data-kind="series">Серіали</button>
+          <button data-kind="feature_films">Фільми</button>
+          <button data-kind="animationandcartoons">Анімація</button>
+          <button data-kind="prelinger">Архів</button>
+          <button data-kind="saved" aria-label="Збережені"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+        </div>
+        <div class="cin-line" id="cinHistory"><button data-kind="recent">Нещодавні</button><button data-kind="suggest">Для тебе</button><button id="cinClear" hidden>Очистити</button></div>
+        <div id="aniLists" hidden role="group" aria-label="Списки аніме">
+          <button data-list="fresh" aria-pressed="true">Оновлені</button>
+          <button data-list="airing" aria-pressed="false">Виходять</button>
+          <button data-list="done" aria-pressed="false">Завершені</button>
+          <button data-list="top" aria-pressed="false">За рейтингом</button>
+          <button data-list="week" aria-pressed="false">Розклад</button>
+          <button data-list="yani" aria-pressed="false">Ще аніме</button>
+        </div>
+        <div id="aniDays" hidden role="group" aria-label="День озвучки"></div>
+        <p id="cinNote" role="status"></p>
+        <div id="cinResults"></div>
+        <button id="cinMore" hidden>Показати ще</button>
+      </div>
+      <div id="cinDetail" hidden>
+        <div class="cin-line"><button id="cinBack">‹ Каталог</button><button id="cinSave">Зберегти</button></div>
+        <div id="cinCover"></div>
+        <h2 id="cinTitle"></h2>
+        <p id="cinInfo"></p>
+        <div id="cinStep" hidden>
+          <button id="cinPrev" aria-label="Попередня серія">‹</button>
+          <select id="cinEpisode" aria-label="Серія" hidden></select>
+          <button id="cinNext" aria-label="Наступна серія">›</button>
+        </div>
+        <select id="cinFiles" aria-label="Файл та якість" hidden></select>
+        <div id="cinPrefs" class="cin-line" hidden><button id="cinAuto">Автоперехід</button><button id="cinSkip">Пропуск заставок</button></div>
+        <progress id="cinProgress" hidden></progress>
+        <button id="cinPlay" hidden>▶　Дивитися на ТВ</button>
+        <button id="cinRestart" hidden>З початку</button>
+        <p id="cinStatus" role="status"></p>
+        <button id="cinRemote" hidden>Перейти до пульта</button>
+        <p id="cinDescription"></p>
+      </div>
+    </section>
+    <script src="catalog.js"></script><script src="tv.js"></script></body></html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LG Remote" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon.png" />
+  <title>LG Dark Remote</title>
+  <link rel="stylesheet" href="/style.css?v=ssap451" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="hdr">
+      <div class="hdr-left">
+        <div class="tv-avatar">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 18v3"/></svg>
+          <span id="statusDot" class="sdot"></span>
+        </div>
+        <div class="hdr-meta">
+          <div class="hdr-title">LG 55UR7800</div>
+          <div id="curApp" class="hdr-sub">Підключення...</div>
+        </div>
+      </div>
+      <div class="hdr-actions">
+        <button id="btnScreen" class="icon-pill" type="button" title="Екран">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button id="btnPower" class="icon-pill danger" type="button" title="Вимкнути ТВ">
+          <svg viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab 1: Remote -->
+    <section id="tabRemote" class="tab-pane active">
+      <!-- 3-Way Segmented Mode Control -->
+      <div class="seg-3">
+        <button id="modeGyro" class="msw active" type="button">Гіроскоп</button>
+        <button id="modeDpad" class="msw" type="button">Пульт</button>
+        <button id="modePad" class="msw" type="button">Тачпад</button>
+      </div>
+
+      <!-- Mode A: Sculpted Apple TV Clickwheel -->
+      <div id="dpadWrap" class="stage-box hidden">
+        <div class="wheel">
+          <button class="wbtn w-up" data-btn="UP" type="button" aria-label="Вгору">
+            <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+          </button>
+          <button class="wbtn w-down" data-btn="DOWN" type="button" aria-label="Вниз">
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <button class="wbtn w-left" data-btn="LEFT" type="button" aria-label="Ліворуч">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="wbtn w-right" data-btn="RIGHT" type="button" aria-label="Праворуч">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="w-ok" data-btn="ENTER" type="button">OK</button>
+        </div>
+      </div>
+
+      <!-- Mode B: Magic Remote Touchpad -->
+      <div id="padWrap" class="stage-box col hidden">
+        <div id="touchpad" class="touchpad">
+          <div class="pad-ring">
+            <svg viewBox="0 0 24 24"><path d="M5 3l14 9-6.5 1.5L9 20 5 3z"/></svg>
+          </div>
+          <div class="pad-hint">Води пальцем для курсора · Тап — клік</div>
+        </div>
+        <div class="scroll-row">
+          <button id="scrollUp" class="mini-pill" type="button">▲ Прокрутити вгору</button>
+          <button id="scrollDown" class="mini-pill" type="button">▼ Прокрутити вниз</button>
+        </div>
+      </div>
+
+      <!-- Mode C: Giant Gyro Pad (Hold = Move, Instant 2x Tap = Click, Left/Right Edges = Scroll) -->
+      <div id="gyroWrap" class="stage-box col">
+        <div id="gyroSurface" class="gyro-card">
+          <div class="gyro-top">
+            <span id="gyroStatus" class="gyro-badge">УТРИМУЙ · 2× ТАП КЛІК</span>
+            <button id="gyroComfort" class="gyro-toggle" hidden type="button">Комфорт</button>
+            <button id="gyroLockBtn" class="gyro-toggle" type="button">Постійно</button>
+          </div>
+
+          <div class="gyro-body">
+            <div id="gyroClutch" class="gyro-clutch">
+              <div id="gyroWheelLeft" class="inner-scroll left" title="Скрол">
+                <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+                <div class="strip-dots"></div>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+
+              <div class="gyro-center">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                <strong id="gyroHint">УТРИМУЙ — РУХ</strong>
+                <span>Свайп — рух · 2× — клік<br>Краї — скрол</span>
+              </div>
+
+              <div id="gyroWheelRight" class="inner-scroll right" title="Скрол">
+                <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+                <div class="strip-dots"></div>
+                <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Minimal Navigation Row (Back + Home only) -->
+      <div class="nav-row-2">
+        <button class="glass-btn" data-btn="BACK" type="button">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Назад</span>
+        </button>
+        <button class="glass-btn accent" data-btn="HOME" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span>Home</span>
+        </button>
+      </div>
+
+      <!-- Wide Volume Slider -->
+      <div class="vol-card">
+        <button id="volMute" class="vicon" type="button" title="Без звуку">
+          <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="volDown" class="vstep" type="button">−</button>
+        <input id="volSlider" class="slider" type="range" min="0" max="100" value="10" />
+        <button id="volUp" class="vstep" type="button">+</button>
+        <span id="volVal" class="vol-num tnum">--</span>
+      </div>
+    </section>
+
+    <!-- Tab 2: Apps -->
+    <section id="tabApps" class="tab-pane">
+      <div class="sec-lbl">ДОДАТКИ ТА ВХОДИ</div>
+      <div id="appsGrid" class="apps-grid"></div>
+    </section>
+
+    <!-- Tab 3: Input & URL -->
+    <section id="tabInput" class="tab-pane">
+      <div class="card">
+        <div class="sec-lbl">КЛАВІАТУРА ДЛЯ ТБ</div>
+        <p class="card-desc">Відкрий пошук на телевізорі та вводь текст прямо з телефону.</p>
+        <input id="tvText" class="tinput" type="text" placeholder="Пошуковий запит або текст..." autocomplete="off" />
+        <div class="nav-row">
+          <button id="btnSendText" class="glass-btn" type="button"><span>Вставити</span></button>
+          <button id="btnSendEnter" class="glass-btn accent" type="button"><span>Пошук</span></button>
+          <button id="btnBackspace" class="glass-btn" type="button"><span>⌫</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-lbl">ВІДКРИТИ САЙТ НА ТВ</div>
+        <input id="tvUrl" class="tinput" type="url" placeholder="https://uakino.me..." autocomplete="off" />
+        <button id="btnOpenUrl" class="glass-btn accent full" type="button"><span>Відкрити на телевізорі</span></button>
+      </div>
+
+      <div class="card">
+        <div class="sec-lbl">КОЛЬОРОВІ КНОПКИ ПУЛЬТА</div>
+        <div class="color-row">
+          <button class="cdot red" data-btn="RED" type="button"></button>
+          <button class="cdot green" data-btn="GREEN" type="button"></button>
+          <button class="cdot yellow" data-btn="YELLOW" type="button"></button>
+          <button class="cdot blue" data-btn="BLUE" type="button"></button>
+        </div>
+        <p class="card-desc">Зелена — меню YouTube AdFree · Жовта — озвучка в Dark Player</p>
+      </div>
+    </section>
+
+    <!-- Tab 4: USB Media -->
+    <section id="tabCinema" class="tab-pane" aria-label="Кіно">
+      <div id="cinBrowse">
+        <div class="cin-line"><h2>Кіно</h2><button id="cinOpenTv">Каталог на ТВ ↗</button></div>
+        <form id="cinForm" class="cin-line">
+          <input type="search" maxlength="100" class="tinput" id="cinTerm" placeholder="Назва фільму або серіалу" aria-label="Назва" />
+          <button aria-label="Шукати"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+        </form>
+        <div id="cinFilters" class="cin-line">
+          <button data-kind="all" aria-pressed="true">Добірка</button>
+          <button data-kind="anime">Аніме RU</button>
+          <button data-kind="series">Серіали</button>
+          <button data-kind="feature_films">Фільми</button>
+          <button data-kind="animationandcartoons">Анімація</button>
+          <button data-kind="prelinger">Архів</button>
+          <button data-kind="saved" aria-label="Збережені"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+        </div>
+        <div class="cin-line" id="cinHistory"><button data-kind="recent">Нещодавні</button><button data-kind="suggest">Для тебе</button><button id="cinClear" hidden>Очистити</button></div>
+        <div id="aniLists" hidden role="group" aria-label="Списки аніме">
+          <button data-list="fresh" aria-pressed="true">Оновлені</button>
+          <button data-list="airing" aria-pressed="false">Виходять</button>
+          <button data-list="done" aria-pressed="false">Завершені</button>
+          <button data-list="top" aria-pressed="false">За рейтингом</button>
+          <button data-list="week" aria-pressed="false">Розклад</button>
+          <button data-list="yani" aria-pressed="false">Ще аніме</button>
+        </div>
+        <div id="aniDays" hidden role="group" aria-label="День озвучки"></div>
+        <p id="cinNote" role="status"></p>
+        <div id="cinResults"></div>
+        <button id="cinMore" hidden>Показати ще</button>
+      </div>
+      <div id="cinDetail" hidden>
+        <div class="cin-line"><button id="cinBack">‹ Каталог</button><button id="cinSave">Зберегти</button></div>
+        <div id="cinCover"></div>
+        <h2 id="cinTitle"></h2>
+        <p id="cinInfo"></p>
+        <div id="cinStep" hidden>
+          <button id="cinPrev" aria-label="Попередня серія">‹</button>
+          <select id="cinEpisode" aria-label="Серія" hidden></select>
+          <button id="cinNext" aria-label="Наступна серія">›</button>
+        </div>
+        <select id="cinFiles" aria-label="Файл та якість" hidden></select>
+        <div id="cinPrefs" class="cin-line" hidden><button id="cinAuto">Автоперехід</button><button id="cinSkip">Пропуск заставок</button></div>
+        <progress id="cinProgress" hidden></progress>
+        <button id="cinPlay" hidden>▶　Дивитися на ТВ</button>
+        <button id="cinRestart" hidden>З початку</button>
+        <p id="cinStatus" role="status"></p>
+        <button id="cinRemote" hidden>Перейти до пульта</button>
+        <p id="cinDescription"></p>
+      </div>
+    </section>
+    <section id="tabUsb" class="tab-pane">
+      <div class="usb-head">
+        <div id="usbCrumb" class="sec-lbl">USB НАКОПИЧУВАЧІ</div>
+        <button id="usbRefresh" class="icon-pill sm" type="button" title="Оновити">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+      </div>
+      <div id="usbList" class="usb-list"></div>
+    </section>
+
+    <section id="tabSettings" class="tab-pane" aria-labelledby="quickTitle">
+      <div class="card qs-card" id="remotePrefs">
+        <label for="gyroSens">Чутливість гіроскопа</label>
+          <div class="gyro-sens">
+            <button type="button" id="gyroQuick" class="gyro-toggle">Рух 2.2×</button>
+            <input id="gyroSens" aria-label="Швидкість курсора" class="slider" type="range" min="0.4" max="3.5" step="0.1" value="1.0" />
+            <span id="gyroSensVal" class="tnum">1.0×</span>
+          </div>
+      </div>
+      <div class="qs-line">
+        <h1 id="quickTitle">Налаштування ТВ</h1>
+        <button id="qsRefresh" class="icon-pill" type="button" aria-label="Оновити налаштування">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+      </div>
+      <div class="qs-toolbar">
+        <div id="qsGroups" role="group" aria-label="Розділ налаштувань">
+          <button type="button" data-group="quick" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8z"/></svg>Швидкі
+          </button>
+          <button type="button" data-group="picture" aria-pressed="false" aria-label="Зображення">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 5 6"/></svg>Екран
+          </button>
+          <button type="button" data-group="sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>Звук
+          </button>
+          <button type="button" data-group="system" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M4 3v8m0 5v5m8-18v3m0 5v10m8-18v10m0 5v3"/><circle cx="4" cy="13.5" r="2.5"/><circle cx="12" cy="8.5" r="2.5"/><circle cx="20" cy="15.5" r="2.5"/></svg>Система
+          </button>
+          <button type="button" data-group="access" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M4 8q8 3 16 0m-8 2v4m-5 7 5-7 5 7"/></svg>Доступність
+          </button>
+        </div>
+        <div id="qsStatus" role="status">Зчитую налаштування…</div>
+      </div>
+      <div id="qsQuick">
+        <fieldset class="card qs-card" id="qsPicture" disabled>
+          <div class="qs-line">
+            <label for="qsLight">Підсвітка</label>
+            <output id="qsLevel" class="tnum" for="qsLight">—</output>
+          </div>
+          <div class="qs-line qs-light">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></svg>
+            <input type="range" class="slider" id="qsLight" min="0" max="100" />
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          </div>
+          <div class="qs-line"><span>Режим зображення</span><small id="qsRange"></small></div>
+          <div id="qsModes" class="qs-grid" role="group" aria-label="Режим зображення"></div>
+        </fieldset>
+        <fieldset class="card qs-card" id="qsOther" disabled>
+          <span>Вихід звуку</span>
+          <div id="qsSound" class="qs-grid" role="group" aria-label="Вихід звуку"></div>
+          <label class="qs-line qs-time">Таймер сну<select id="qsSleep"></select></label>
+        </fieldset>
+        <div class="qs-system">
+          <button id="qsClean" type="button">
+            <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Очистити ОЗП
+          </button>
+          <button id="qsReboot" type="button">
+            <svg viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5"/></svg>Перезапустити
+          </button>
+        </div>
+      </div>
+      <fieldset class="card qs-card" id="qsDetails" aria-label="Параметри розділу" hidden disabled></fieldset>
+      <button id="qsMonitor" type="button">Dark Monitor на ТВ ↗</button>
+      <button id="qsOverlay" type="button">Швидка панель на ТВ ↗</button>
+      <button id="qsFull" type="button">Усі налаштування LG <span>↗</span></button>
+    </section>
+
+    <!-- Floating Modern Bottom Tab Bar -->
+    <nav class="tabbar">
+      <button class="tbtn active" data-tab="tabRemote" type="button">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Пульт</span>
+      </button>
+      <button class="tbtn" data-tab="tabApps" type="button">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+        <span>Додатки</span>
+      </button>
+      <button class="tbtn" data-tab="tabCinema" type="button">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+        <span>Кіно</span>
+      </button>
+      <button class="tbtn" data-tab="tabInput" type="button">
+        <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>
+        <span>Ввід</span>
+      </button>
+      <button class="tbtn" data-tab="tabUsb" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polygon points="10 10 15 13 10 16 10 10" fill="currentColor" stroke="none"/></svg>
+        <span>USB</span>
+      </button>
+      <button class="tbtn" data-tab="tabSettings" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>
+        <span>Опції</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="powerDialog" aria-labelledby="powerTitle">
+    <h2 id="powerTitle">Вимкнути телевізор?</h2>
+    <form method="dialog"><button value="cancel" autofocus>Скасувати</button><button id="powerYes" type="button" value="off">Вимкнути</button></form>
+  </dialog>
+  <dialog id="qsDialog" aria-labelledby="qsPrompt">
+    <form id="qsForm">
+      <h2 id="qsPrompt"></h2>
+      <p id="qsWarning"></p>
+      <input id="qsCode" class="tinput" aria-label="Код з екрана ТВ" placeholder="Код з екрана ТВ" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" />
+      <div class="qs-system">
+        <button id="qsCancel" type="button">Скасувати</button>
+        <button id="qsAccept" type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js?v=ssap451"></script>
+</body>
+</html>

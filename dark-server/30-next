@@ -1,0 +1,21 @@
+#!/bin/sh
+base=/var/lib/webosbrew
+pidfile=/tmp/darkplayer-server.pid
+log=/tmp/darkplayer-server.log
+rust="$base/dark-server-1.5.1/dark-server"
+if [ -s "$pidfile" ]; then
+    old=$(cat "$pidfile")
+    case "$old" in
+        ''|*[!0-9]*) ;;
+        *) if kill -0 "$old" 2>/dev/null; then exit 0; fi ;;
+    esac
+fi
+if [ -x "$rust" ] && [ ! -e "$base/dark-server-1.5.1/use-node" ]; then
+    nohup "$rust" </dev/null >"$log" 2>&1 &
+    pid=$!
+    echo "$pid" > "$pidfile"
+    sleep 1
+    if kill -0 "$pid" 2>/dev/null; then exit 0; fi
+fi
+nohup /usr/bin/node "$base/darkplayer-server.js" </dev/null >"$log" 2>&1 &
+echo $! > "$pidfile"

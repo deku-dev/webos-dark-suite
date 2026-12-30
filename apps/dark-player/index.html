@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dark Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Apple TV Style Library / Browser View -->
+  <div id="browserView" class="browser">
+    <header class="tv-nav">
+      <div id="drivePills" class="nav-group"></div>
+      <div id="filterSeg" class="seg-control"></div>
+      <div class="nav-right">
+        <span id="clock" class="nav-clock">--:--</span>
+      </div>
+    </header>
+
+    <section class="hero-head">
+      <div id="breadcrumb" class="hero-crumb">USB</div>
+      <div class="hero-title-row">
+        <h1 id="folderTitle" class="hero-title">Медіатека</h1>
+        <span id="itemCount" class="hero-count"></span>
+      </div>
+    </section>
+
+    <main class="list-wrap">
+      <div id="fileList" class="file-list"></div>
+      <div id="emptyState" class="empty hidden">Немає медіафайлів у цій папці</div>
+    </main>
+
+    <footer class="tv-footer">
+      <div class="hints">
+        <span><kbd>▲▼</kbd> Вибір</span>
+        <span><kbd>OK</kbd> Відкрити</span>
+        <span><kbd>Назад</kbd> Вгору / Додому</span>
+      </div>
+      <div id="browserStatus" class="status">Apple TV Mode · USB HW</div>
+    </footer>
+  </div>
+
+  <!-- Apple TV+ Style Fullscreen Cinema Player -->
+  <div id="playerView" class="player hidden">
+    <video id="videoEl" class="video-el" preload="metadata"></video>
+
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <div class="loader-text">Завантаження...</div>
+    </div>
+
+    <!-- Center Apple TV Seek / Pause HUD -->
+    <div id="centerHud" class="center-hud"></div>
+
+    <!-- Minimalist Audio Stage -->
+    <div id="audioStage" class="audio-stage hidden">
+      <div class="audio-art">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <div id="audioTitle" class="audio-title"></div>
+      <div id="audioSub" class="audio-sub">Аудіо · USB HW</div>
+    </div>
+
+    <!-- Photo Viewer -->
+    <div id="photoStage" class="photo-stage hidden">
+      <img id="photoEl" class="photo-el" alt="" />
+    </div>
+
+    <!-- Apple TV+ Floating OSD -->
+    <div id="osd" class="osd">
+      <div class="osd-top">
+        <div class="osd-title-block">
+          <div id="playerFolder" class="osd-eyebrow"></div>
+          <div id="playerTitle" class="osd-title"></div>
+        </div>
+        <div class="osd-top-right">
+          <div id="specBadges" class="spec-badges"></div>
+          <div id="playerClock" class="osd-clock">--:--</div>
+        </div>
+      </div>
+
+      <div class="osd-bottom">
+        <div id="seekWrap" class="atv-seek">
+          <div id="seekHit" class="atv-track-hit">
+            <div id="seekHover" class="seek-hover tnum hidden">0:00</div>
+            <div id="seekTrack" class="atv-track">
+              <div id="seekFill" class="atv-fill">
+                <div class="atv-thumb"></div>
+              </div>
+            </div>
+          </div>
+          <div class="atv-times">
+            <span id="timeCur" class="tnum">0:00</span>
+            <span id="timeRem" class="tnum">-0:00</span>
+          </div>
+        </div>
+
+        <div class="atv-bar">
+          <div class="atv-left">
+            <button id="btnPrev" class="atv-icon-btn" type="button" title="Попередній">
+              <svg viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor" stroke="none"/><line x1="5" y1="5" x2="5" y2="19"/></svg>
+            </button>
+            <button id="btnBack10" class="atv-pill-btn" type="button">−10с</button>
+            <button id="btnPlay" class="atv-play-btn" type="button" title="Пауза / Грати">❚❚</button>
+            <button id="btnFwd10" class="atv-pill-btn" type="button">+10с</button>
+            <button id="btnNext" class="atv-icon-btn" type="button" title="Наступний">
+              <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+            </button>
+          </div>
+
+          <div class="atv-right">
+            <button id="btnAudio" class="atv-pill-btn hidden" type="button">Аудіо 1</button>
+            <button id="btnSub" class="atv-pill-btn hidden" type="button">CC</button>
+            <button id="btnSpeed" class="atv-pill-btn" type="button">1.0×</button>
+            <button id="btnClose" class="atv-icon-btn" type="button" title="Закрити">
+              <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

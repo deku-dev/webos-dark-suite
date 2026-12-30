@@ -1,0 +1,11 @@
+#!/bin/sh
+PIDFILE="/tmp/darkplayer-server.pid"
+if [ -f "$PIDFILE" ]; then
+    OLDPID=$(cat "$PIDFILE" 2>/dev/null)
+    if [ -n "$OLDPID" ] && kill -0 "$OLDPID" 2>/dev/null; then
+        exit 0
+    fi
+fi
+nohup /usr/bin/node /var/lib/webosbrew/darkplayer-server.js </dev/null >/tmp/darkplayer-server.log 2>&1 &
+echo $! > "$PIDFILE"
+exit 0

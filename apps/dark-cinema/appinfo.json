@@ -1,0 +1,17 @@
+{
+  "id": "com.deku.darkcinema",
+  "version": "3.4.0",
+  "vendor": "Deku",
+  "type": "web",
+  "main": "index.html",
+  "title": "Dark Cinema",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#09090B",
+  "iconColor": "#09090B",
+  "resolution": "1920x1080",
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "closeOnBackground": true,
+  "disableBackHistoryAPI": true
+}

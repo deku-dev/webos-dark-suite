@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Dark Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="screen">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brand-name">DARK LAUNCHER</span>
+        <span class="brand-sub">LG 55UR78006LK</span>
+      </div>
+      <div class="clock-block">
+        <div id="clock" class="clock">--:--</div>
+        <div id="date" class="date"></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section id="grid" class="grid" aria-label="Основні додатки"></section>
+      <section id="quickbar" class="quickbar" aria-label="Швидкі дії"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="hints">
+        <span><kbd>▲▼◀▶</kbd> Навігація</span>
+        <span><kbd>OK</kbd> Відкрити</span>
+        <span><kbd>1–8</kbd> Швидкий запуск</span>
+      </div>
+      <div id="status" class="status">Готово</div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

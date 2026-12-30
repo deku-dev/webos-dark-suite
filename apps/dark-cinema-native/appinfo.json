@@ -1,0 +1,20 @@
+{
+  "id": "com.deku.darkcinema.native",
+  "version": "4.2.0",
+  "vendor": "Deku",
+  "type": "native",
+  "main": "dark-cinema",
+  "title": "Dark Cinema Native",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#09090B",
+  "iconColor": "#09090B",
+  "resolution": "1920x1080",
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "closeOnBackground": true,
+  "handlesRelaunch": true,
+  "requiredPermissions": [
+    "application.operation"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "com.deku.darkplayer",
+  "version": "1.0.0",
+  "vendor": "Deku",
+  "type": "web",
+  "main": "index.html",
+  "title": "Dark Player",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#09090B",
+  "iconColor": "#09090B",
+  "resolution": "1920x1080",
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false,
+  "handlesRelaunch": false,
+  "disableBackHistoryAPI": true
+}

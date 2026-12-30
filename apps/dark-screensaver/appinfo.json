@@ -1,0 +1,14 @@
+{
+  "id": "com.webos.app.screensaver",
+  "version": "3.0.1",
+  "vendor": "Deku",
+  "type": "web",
+  "main": "index.html",
+  "title": "Dark Screen Saver",
+  "icon": "",
+  "visible": false,
+  "defaultWindowType": "screenSaver",
+  "noSplashOnLaunch": true,
+  "closeOnBackground": true,
+  "requiredPermissions": ["all"]
+}

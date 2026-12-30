@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0" />
+  <title>Dark Browser</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="screen">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brand-name">DARK BROWSER</span>
+        <span class="brand-sub">ШВИДКИЙ ВЕБ</span>
+      </div>
+      <div class="top-right">
+        <div id="clock" class="clock">--:--</div>
+      </div>
+    </header>
+
+    <section class="search-row">
+      <input
+        id="urlInput"
+        class="url-input"
+        type="text"
+        placeholder="Введи адресу сайту (наприклад, uakino.me) або пошуковий запит..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="goBtn" class="go-btn" type="button">Відкрити</button>
+      <button id="engineBtn" class="engine-btn" type="button">Режим: Легкий (Tiny)</button>
+    </section>
+
+    <main class="main">
+      <div class="sec-head">
+        <span class="sec-title">ЗАКЛАДКИ</span>
+        <span class="sec-hint">Натисни ✕ щоб видалити закладку</span>
+      </div>
+      <section id="bookmarksGrid" class="grid"></section>
+
+      <div class="sec-head history-head">
+        <span class="sec-title">ОСТАННІ САЙТИ</span>
+        <button id="clearHistoryBtn" class="clear-btn" type="button">Очистити історію</button>
+      </div>
+      <section id="historyBar" class="history-bar"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="hints">
+        <span><kbd>▲▼◀▶</kbd> Навігація</span>
+        <span><kbd>OK</kbd> Ввід / Відкрити</span>
+        <span><kbd>Назад</kbd> До лаунчера</span>
+      </div>
+      <div id="status" class="status">Нуль реклами · Автоочистка ОЗП</div>
+    </footer>
+  </div>
+
+  <!-- Add Bookmark Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-title">Нова закладка</div>
+      <input id="bmTitle" class="modal-input" type="text" placeholder="Назва (наприклад, Фільми)" autocomplete="off" />
+      <input id="bmUrl" class="modal-input" type="text" placeholder="Адреса (наприклад, rezka.ag)" autocomplete="off" />
+      <div class="modal-actions">
+        <button id="bmCancel" class="mbtn" type="button">Скасувати</button>
+        <button id="bmSave" class="mbtn primary" type="button">Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
