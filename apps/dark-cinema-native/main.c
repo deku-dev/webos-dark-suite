@@ -94,9 +94,21 @@ static void *worker(void *arg){
     }
 }
 enum {PICKS,ANIME,FILMS,SERIES,ARCHIVE,SAVED,RECENT,SUGGEST,SEARCH,WEB};
-static const char *tabs[]={"Добірка","Аніме RU","Фільми","Серіали","Архів","Збережені","Нещодавні","Для тебе","Пошук","Вебверсія"};
-static const char *modes[]={"Оновлені","Виходять","Завершені","За рейтингом","Розклад","Ще аніме"};
-static const char *days[]={"Усі","Пн","Вт","Ср","Чт","Пт","Сб","Нд"};
+static const char *tabs_i18n[3][10]={
+    {"Добірка","Аніме RU","Фільми","Серіали","Архів","Збережені","Нещодавні","Для тебе","Пошук","Вебверсія"},
+    {"Подборка","Аниме RU","Фильмы","Сериалы","Архив","Сохранённые","Недавние","Для тебя","Поиск","Веб-версия"},
+    {"Featured","Anime","Movies","Series","Archive","Saved","Recent","For You","Search","Web UI"}
+};
+static const char *modes_i18n[3][6]={
+    {"Оновлені","Виходять","Завершені","За рейтингом","Розклад","Ще аніме"},
+    {"Обновлённые","Выходят","Завершённые","По рейтингу","Расписание","Ещё аниме"},
+    {"Updated","Ongoing","Completed","Top Rated","Schedule","More Anime"}
+};
+static const char *days_i18n[3][8]={
+    {"Усі","Пн","Вт","Ср","Чт","Пт","Сб","Нд"},
+    {"Все","Пн","Вт","Ср","Чт","Пт","Сб","Вс"},
+    {"All","Mon","Tue","Wed","Thu","Fri","Sat","Sun"}
+};
 enum {NAV,MODE,DAY,GRID,PAGER};
 static int tab,mode,day,section=NAV,col,selected,page,totalPages,action,episode,quality=720;
 static bool autoplay=true,skip=false;
@@ -137,8 +149,8 @@ static void add_anime(Json *d,Json *row){
     char buf[1200];Json *v=json_object_new_object();
     put(v,"source","anime");put(v,"id",str(d,"id"));put(v,"title",str(get(d,"name"),"main"));
     int dow=SDL_clamp((int)num(get(d,"publish_day"),"value"),0,7);
-    if(row)snprintf(buf,sizeof buf,"%s   ·   %s %s",days[dow],num(get(row,"published_release_episode"),"ordinal")?"Вийшла серія":"Очікується серія",num(get(row,"published_release_episode"),"ordinal")?str(get(row,"published_release_episode"),"ordinal"):str(row,"next_release_episode_number"));
-    else snprintf(buf,sizeof buf,"%s   ·   %s   %s",str(d,"year"),num(d,"is_ongoing")?"Виходить":"Завершено",str(get(d,"rating"),"average"));
+    if(row)snprintf(buf,sizeof buf,"%s   ·   %s %s",days_i18n[ui_lang][dow],num(get(row,"published_release_episode"),"ordinal")?T("Вийшла серія","Вышла серия","Released ep."):T("Очікується серія","Ожидается серия","Upcoming ep."),num(get(row,"published_release_episode"),"ordinal")?str(get(row,"published_release_episode"),"ordinal"):str(row,"next_release_episode_number"));
+    else snprintf(buf,sizeof buf,"%s   ·   %s   %s",str(d,"year"),num(d,"is_ongoing")?T("Виходить","Выходит","Ongoing"):T("Завершено","Завершено","Completed"),str(get(d,"rating"),"average"));
     put(v,"sub",buf);snprintf(buf,sizeof buf,BASE "%s",str(get(d,"poster"),"preview"));
     put(v,"poster",buf);add(v);json_object_put(v);
 }
@@ -472,33 +484,36 @@ static void draw_detail(void){
     text(str(item(),"sub"),1,740,228,1070,-1,LILAC);
     char playName[140],fileName[600],level[120];
     int t=resume_time();
-    if(t)snprintf(playName,sizeof playName,"Продовжити з %d:%02d",t/60,t%60);
-    else COPY(playName,external()?"Вибрати серію":standalone()?"Відкрити в YouTube":"Дивитися");
-    if(anime())snprintf(fileName,sizeof fileName,"‹    Серія %lld    %s    ›",num(at(choices,episode),"ordinal"),str(at(choices,episode),"name"));
+    if(t)snprintf(playName,sizeof playName,"%s %d:%02d",T("Продовжити з","Продолжить с","Resume from"),t/60,t%60);
+    else COPY(playName,external()?T("Вибрати серію","Выбрать серию","Select episode"):standalone()?T("Відкрити в YouTube","Открыть в YouTube","Watch on YouTube"):T("Дивитися","Смотреть","Watch"));
+    if(anime())snprintf(fileName,sizeof fileName,"‹    %s %lld    %s    ›",T("Серія","Серия","Episode"),num(at(choices,episode),"ordinal"),str(at(choices,episode),"name"));
     else snprintf(fileName,sizeof fileName,"‹   %d / %d    %s    ›",episode+1,len(choices),choice_key(episode));
     snprintf(level,sizeof level,"‹    %dp   ·   HLS   ·   RU    ›",quality);
-    const char *labels[]={playName,fileName,level,autoplay?"Автоперехід   ·   Увімкнено":"Автоперехід   ·   Вимкнено",
-        skip?"Заставки   ·   Пропускати автоматично":"Заставки   ·   Кнопка під час опенінгу",
-        find(saved,item())>=0?"Прибрати зі збережених":"Зберегти","З початку","До каталогу"};
+    const char *labels[]={playName,fileName,level,
+        autoplay?T("Автоперехід   ·   Увімкнено","Автопереход   ·   Вкл","Auto-next   ·   On"):T("Автоперехід   ·   Вимкнено","Автопереход   ·   Выкл","Auto-next   ·   Off"),
+        skip?T("Заставки   ·   Пропускати автоматично","Заставки   ·   Пропускать автоматически","Intros   ·   Auto-skip"):T("Заставки   ·   Кнопка під час опенінгу","Заставки   ·   Кнопка во время опенинга","Intros   ·   Skip button"),
+        find(saved,item())>=0?T("Прибрати зі збережених","Убрать из сохранённых","Remove from Saved"):T("Зберегти","Сохранить","Save"),
+        T("З початку","С начала","Start over"),
+        T("До каталогу","К каталогу","Back to catalog")};
     for(int i=0;i<8;i++)if(enabled(i)&&(i!=6||t))pill(rect(5,i),labels[i],action==i,i==0,1);
-    if(loading||notice[0])text(loading?"Завантаження…":notice,1,740,938,1070,-1,LILAC);
+    if(loading||notice[0])text(loading?T("Завантаження…","Загрузка…","Loading…"):notice,1,740,938,1070,-1,LILAC);
     else wrap(description,740,930,1070,4,0,30,GREY);
 }
 static void draw(void){
     fill(0,0,1920,1080,BG,255);dirty=false;
     text("DARK   CINEMA",2,78,65,400,-1,WHITE);
-    text(keyboard?"Пошук":detail?"Назад   /   Каталог":*query?query:"NATIVE     /     04",1,496,65,1130,-1,LILAC);
+    text(keyboard?T("Пошук","Поиск","Search"):detail?T("Назад   /   Каталог","Назад   /   Каталог","Back   /   Catalog"):*query?query:"NATIVE     /     04",1,496,65,1130,-1,LILAC);
     clock_text(65);
     if(keyboard){
         text(query,3,100,171,1700,-1,WHITE);
         for(int i=0;i<50;i++)pill(keyrect(i),key_label(i),i==keyIndex,i==49,2);
-        text("Пошук у поточному розділі    ·    Назад для скасування",1,100,960,1650,-1,GREY);
+        text(T("Пошук у поточному розділі    ·    Назад для скасування","Поиск в текущем разделе    ·    Назад для отмены","Search current section    ·    Back to cancel"),1,100,960,1650,-1,GREY);
     }else if(detail)draw_detail();
     else{
-        for(int i=0;i<10;i++)pill(rect(NAV,i),tabs[i],section==NAV&&col==i,tab==i,1);
+        for(int i=0;i<10;i++)pill(rect(NAV,i),tabs_i18n[ui_lang][i],section==NAV&&col==i,tab==i,1);
         if(tab==ANIME){
-            for(int i=0;i<6;i++)pill(rect(MODE,i),modes[i],section==MODE&&col==i,mode==i,1);
-            if(mode==4)for(int i=0;i<8;i++)pill(rect(DAY,i),days[i],section==DAY&&col==i,day==i,0);
+            for(int i=0;i<6;i++)pill(rect(MODE,i),modes_i18n[ui_lang][i],section==MODE&&col==i,mode==i,1);
+            if(mode==4)for(int i=0;i<8;i++)pill(rect(DAY,i),days_i18n[ui_lang][i],section==DAY&&col==i,day==i,0);
         }
         for(int i=0;i<len(cards);i++){
             SDL_Rect b=rect(GRID,i);bool on=section==GRID&&i==selected;
@@ -507,10 +522,11 @@ static void draw(void){
             text(str(at(cards,i),"title"),1,b.x+15,b.y+b.h-58,b.w-30,-1,on?INK:WHITE);
             text(str(at(cards,i),"sub"),0,b.x+15,b.y+b.h-24,b.w-30,-1,on?0x3b3858:LILAC);
         }
-        if(!len(cards))text(loading?"Завантаження…":*notice?notice:"Немає збігів",2,960,580,1650,0,GREY);
-        char info[150];snprintf(info,sizeof info,"Сторінка %d / %d     ·     CH− / CH+     ·     0  Пошук     ·     2  Монітор",page+1,totalPages);
+        if(!len(cards))text(loading?T("Завантаження…","Загрузка…","Loading…"):*notice?notice:T("Немає збігів","Нет совпадений","No results"),2,960,580,1650,0,GREY);
+        char info[180];snprintf(info,sizeof info,"%s %d / %d     ·     CH− / CH+     ·     0  %s     ·     2  %s",
+            T("Сторінка","Страница","Page"),page+1,totalPages,T("Пошук","Поиск","Search"),T("Монітор","Монитор","Monitor"));
         text(info,1,76,1010,1210,-1,GREY);
-        for(int i=0;i<2;i++)pill(rect(PAGER,i),i?"Далі   ›":"‹   Назад",section==PAGER&&i==col,false,1);
+        for(int i=0;i<2;i++)pill(rect(PAGER,i),i?T("Далі   ›","Далее   ›","Next   ›"):T("‹   Назад","‹   Назад","‹   Prev"),section==PAGER&&i==col,false,1);
     }
     SDL_RenderPresent(r);
 }

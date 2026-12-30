@@ -3,26 +3,45 @@
 #define APP_ID "com.deku.darkoverlay"
 
 static const char *KEYS[4]   = {"backlight", "pictureMode", "soundOutput", "sleepTimer"};
-static const char *TITLES[4] = {"Підсвітка", "Режим зображення", "Вихід звуку", "Таймер сну"};
+static const char *title_for(int idx) {
+    switch (idx) {
+    case 0: return T("Підсвітка", "Подсветка", "Backlight");
+    case 1: return T("Режим зображення", "Режим изображения", "Picture Mode");
+    case 2: return T("Вихід звуку", "Выход звука", "Sound Out");
+    default: return T("Таймер сну", "Таймер сна", "Sleep Timer");
+    }
+}
 
 static const char *label_for(int idx, const char *v) {
     if (!v || !*v) return "—";
-    static const struct { const char *k; const char *v; } MAP[] = {
-        {"normal", "Стандартний"}, {"vivid", "Яскравий"}, {"cinema", "Кіно"},
-        {"eco", "Еко"}, {"game", "Ігри"}, {"sports", "Спорт"},
-        {"filmMaker", "Filmmaker"}, {"expert1", "Експерт 1"}, {"expert2", "Експерт 2"},
-        {"aps", "Автоекономія"}, {"hdrStandard", "Стандартний HDR"}, {"hdrVivid", "Яскравий HDR"},
-        {"hdrCinema", "Кіно HDR"}, {"hdrCinemaBright", "Кіно (яскр.)"}, {"hdrGame", "Ігри HDR"},
-        {"hdrFilmMaker", "Filmmaker HDR"}, {"hdrEffect", "Ефект HDR"},
-        {"tv_speaker", "Динаміки ТВ"}, {"bt_soundbar", "Bluetooth"}, {"external_arc", "HDMI ARC"},
-        {"off", "Вимкнено"}
+    static const struct { const char *k; const char *uk; const char *ru; const char *en; } MAP[] = {
+        {"normal", "Стандартний", "Стандарт", "Standard"},
+        {"vivid", "Яскравий", "Яркий", "Vivid"},
+        {"cinema", "Кіно", "Кино", "Cinema"},
+        {"eco", "Еко", "Эко", "Eco"},
+        {"game", "Ігри", "Игры", "Game"},
+        {"sports", "Спорт", "Спорт", "Sports"},
+        {"filmMaker", "Filmmaker", "Filmmaker", "Filmmaker"},
+        {"expert1", "Експерт 1", "Эксперт 1", "Expert (Bright)"},
+        {"expert2", "Експерт 2", "Эксперт 2", "Expert (Dark)"},
+        {"aps", "Автоекономія", "Автоэкономия", "Auto Power Save"},
+        {"hdrStandard", "Стандартний HDR", "Стандарт HDR", "HDR Standard"},
+        {"hdrVivid", "Яскравий HDR", "Яркий HDR", "HDR Vivid"},
+        {"hdrCinema", "Кіно HDR", "Кино HDR", "HDR Cinema"},
+        {"hdrCinemaBright", "Кіно (яскр.)", "Кино (ярк.)", "HDR Cinema Home"},
+        {"hdrGame", "Ігри HDR", "Игры HDR", "HDR Game"},
+        {"hdrFilmMaker", "Filmmaker HDR", "Filmmaker HDR", "HDR Filmmaker"},
+        {"tv_speaker", "Динаміки ТВ", "Динамики ТВ", "TV Speaker"},
+        {"bt_soundbar", "Bluetooth", "Bluetooth", "Bluetooth"},
+        {"external_arc", "HDMI ARC", "HDMI ARC", "HDMI ARC"},
+        {"off", "Вимкнено", "Выкл", "Off"}
     };
     for (size_t i = 0; i < SDL_arraysize(MAP); i++) {
-        if (!strcmp(MAP[i].k, v)) return MAP[i].v;
+        if (!strcmp(MAP[i].k, v)) return T(MAP[i].uk, MAP[i].ru, MAP[i].en);
     }
     static char tmp[64];
     if (idx == 0) { snprintf(tmp, sizeof tmp, "%s%%", v); return tmp; }
-    if (idx == 3) { snprintf(tmp, sizeof tmp, "%s хв", v); return tmp; }
+    if (idx == 3) { snprintf(tmp, sizeof tmp, "%s %s", v, T("хв", "мин", "min")); return tmp; }
     return v;
 }
 
@@ -74,11 +93,11 @@ static bool draft_changed(void) {
 
 static void update_hint(void) {
     if (!g_data) {
-        snprintf(g_hint, sizeof g_hint, "Недоступно · OK — повторити");
+        snprintf(g_hint, sizeof g_hint, "%s", T("Недоступно · OK — повторити", "Недоступно · OK — повторить", "Unavailable · OK — retry"));
     } else if (draft_changed()) {
-        snprintf(g_hint, sizeof g_hint, "OK · Застосувати зміну");
+        snprintf(g_hint, sizeof g_hint, "%s", T("OK · Застосувати зміну", "OK · Применить", "OK · Apply change"));
     } else {
-        snprintf(g_hint, sizeof g_hint, "◀ ▶ Змінити   ·   Назад — закрити");
+        snprintf(g_hint, sizeof g_hint, "%s", T("◀ ▶ Змінити   ·   Назад — закрити", "◀ ▶ Изменить   ·   Назад — закрыть", "◀ ▶ Change   ·   Back — close"));
     }
 }
 
@@ -91,7 +110,7 @@ static void fetch_data(void) {
         update_hint();
     } else {
         if (res) json_object_put(res);
-        snprintf(g_hint, sizeof g_hint, "Недоступно · OK — повторити");
+        snprintf(g_hint, sizeof g_hint, "%s", T("Недоступно · OK — повторити", "Недоступно · OK — повторить", "Unavailable · OK — retry"));
     }
     g_dirty = true;
 }
@@ -136,7 +155,7 @@ static void apply_draft(void) {
     if (!g_data) { fetch_data(); return; }
     if (!draft_changed()) return;
 
-    snprintf(g_hint, sizeof g_hint, "Застосовую…");
+    snprintf(g_hint, sizeof g_hint, "%s", T("Застосовую…", "Применяю…", "Applying…"));
     render();
 
     Json *body = json_object_new_object();
@@ -153,7 +172,7 @@ static void apply_draft(void) {
         fetch_data();
     } else {
         if (res) json_object_put(res);
-        snprintf(g_hint, sizeof g_hint, "ТВ не підтвердив · OK повторити");
+        snprintf(g_hint, sizeof g_hint, "%s", T("ТВ не підтвердив · OK повторити", "ТВ не подтвердил · OK повторить", "TV rejected · OK to retry"));
         g_dirty = true;
     }
 }
@@ -165,7 +184,7 @@ static void render(void) {
 
     ui_rbox_border(CARD.x, CARD.y, CARD.w, CARD.h, 26, 0x2c2e42, C_CARD, 2);
 
-    ui_text("Швидкі дії", 3, CARD.x + 32, CARD.y + 52, 340, -1, C_WHITE);
+    ui_text(T("Швидкі дії", "Быстрые действия", "Quick Actions"), 3, CARD.x + 32, CARD.y + 52, 340, -1, C_WHITE);
     ui_rbox(CLOSE_BTN.x, CLOSE_BTN.y, CLOSE_BTN.w, CLOSE_BTN.h, 12, 0x1e2030);
     ui_text("×", 3, CLOSE_BTN.x + CLOSE_BTN.w / 2, CLOSE_BTN.y + CLOSE_BTN.h / 2 - 2, 40, 0, C_WHITE);
 
@@ -175,7 +194,7 @@ static void render(void) {
         if (on) ui_rbox_border(rc.x, rc.y, rc.w, rc.h, 16, C_LILAC, 0x3b3388, 3);
         else ui_rbox(rc.x, rc.y, rc.w, rc.h, 16, 0x1d1e2b);
 
-        ui_text(TITLES[i], 0, rc.x + 22, rc.y + 28, rc.w - 44, -1, on ? 0xe5e3ff : C_GREY);
+        ui_text(title_for(i), 0, rc.x + 22, rc.y + 28, rc.w - 44, -1, on ? 0xe5e3ff : C_GREY);
 
         char raw[64] = "";
         const char *val = on ? g_draft_str : current_val_str(i, raw, sizeof raw);
@@ -277,6 +296,8 @@ int main(int argc, char **argv) {
     (void)argc; (void)argv;
     if (!ui_init(APP_ID, true)) return 1;
 
+    ui_fetch_lang();
+    snprintf(g_hint, sizeof g_hint, "%s", T("Зчитую налаштування…", "Загрузка настроек…", "Loading settings…"));
     arm_timeout();
     render();
     fetch_data();

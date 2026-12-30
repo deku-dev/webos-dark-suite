@@ -31,12 +31,16 @@ fn read() -> Result<J> {
     )?;
     let t = checked(GET, json!({"category":"time","keys":["sleepTimer"]}))?;
     let a = checked("service.apiadapter/audio/getSoundOutput", json!({}))?;
+    let lang = i18n::current();
     let groups: Vec<_> = arr(&CAT["groups"])
         .iter()
-        .map(|g| json!({"id":g["id"],"label":g["label"]}))
+        .map(|g| {
+            let id = s(&g["id"]);
+            json!({"id":id,"label":i18n::group_label(id, lang)})
+        })
         .collect();
     Ok(
-        json!({"ok":true,"groups":groups,"modes":modes()?,"backlight":p["settings"]["backlight"],"pictureMode":p["settings"]["pictureMode"],"dynamicRange":p["dimension"]["dynamicRange"],"soundOutput":a["soundOutput"],"soundChoices":CAT["sound"],"sleepTimer":t["settings"]["sleepTimer"],"sleepChoices":CAT["sleep"]}),
+        json!({"ok":true,"lang":i18n::current_str(),"groups":groups,"modes":modes()?,"backlight":p["settings"]["backlight"],"pictureMode":p["settings"]["pictureMode"],"dynamicRange":p["dimension"]["dynamicRange"],"soundOutput":a["soundOutput"],"soundChoices":CAT["sound"],"sleepTimer":t["settings"]["sleepTimer"],"sleepChoices":CAT["sleep"]}),
     )
 }
 static CODE: Mutex<Option<(IpAddr, Instant, String)>> = Mutex::new(None);
@@ -98,20 +102,10 @@ fn write(r: &Req) -> Result<J> {
     )
 }
 fn label(k: &str, v: &str) -> String {
+    let lang = i18n::current();
     match k {
-        "automaticStandBy" => {
-            return if v == "0" {
-                "Вимкнено".into()
-            } else {
-                format!("{v} год")
-            };
-        }
-        "sleepTimer" | "screenSaverTimer" => {
-            return if v == "off" {
-                "Вимкнено".into()
-            } else {
-                format!("{v} хв")
-            };
+        "automaticStandBy" | "sleepTimer" | "screenSaverTimer" => {
+            return i18n::value_label(k, v, v, lang);
         }
         "gamma" => {
             return match v {
@@ -123,8 +117,8 @@ fn label(k: &str, v: &str) -> String {
             }
             .into();
         }
-        "pointerSpeed" if v == "normal" => return "Звичайна".into(),
-        "audioGuidanceSpeed" if v == "medium" => return "Звичайна".into(),
+        "pointerSpeed" if v == "normal" => return i18n::value_label(k, v, "Звичайна", lang),
+        "audioGuidanceSpeed" if v == "medium" => return i18n::value_label(k, v, "Звичайна", lang),
         _ => {}
     }
     let mut name = v.to_string();
@@ -136,7 +130,8 @@ fn label(k: &str, v: &str) -> String {
             }
         }
     }
-    CAT["labels"][name].as_str().unwrap_or(v).into()
+    let uk = CAT["labels"][name].as_str().unwrap_or(v);
+    i18n::value_label(k, v, uk, lang)
 }
 fn item(d: &J, title: &J, raw: &J) -> Option<J> {
     if !active(&d["ui"]) {
@@ -209,7 +204,8 @@ fn section(c: &J, only: Option<&str>) -> Result<(Vec<J>, J)> {
             continue;
         }
         if let Some(d) = arr(&desc["results"]).iter().find(|d| d["key"] == key) {
-            if let Some(i) = item(d, &c["labels"][k], &values[k]) {
+            let lbl = json!(i18n::setting_label(k, s(&c["labels"][k]), i18n::current()));
+            if let Some(i) = item(d, &lbl, &values[k]) {
                 items.push(i)
             }
         }
@@ -261,7 +257,7 @@ pub fn route(r: &Req) -> Result<J> {
         if items.is_empty() {
             return Err(error);
         }
-        return Ok(json!({"ok":true,"group":id,"label":g["label"],"items":items}));
+        return Ok(json!({"ok":true,"lang":i18n::current_str(),"group":id,"label":i18n::group_label(&id, i18n::current()),"items":items}));
     }
     let k = s(&r.body["key"]);
     let v = &r.body["value"];

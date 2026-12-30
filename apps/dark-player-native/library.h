@@ -48,7 +48,6 @@ static int *indices;
 static int drive,filter,selected,top,total,nav=-1;
 static int parents[128],depth;
 static const char *types[]={"all","video","audio","image"};
-static const char *labels[]={"Усі","Відео","Музика","Фото"};
 static bool dirty=true,running=true;
 static char notice[240];
 static Uint32 noticeEnd;

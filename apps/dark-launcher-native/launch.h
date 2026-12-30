@@ -53,7 +53,7 @@ static void end_launch(void){
 }
 static void finish(bool ok){
     end_launch();
-    status=ok?S_READY:S_FAILED;
+    status_kind=ok?0:2;
     status_until=SDL_GetTicks()+2300;
     dirty=true;
     LOG("launch %s %s",ids[target],ok?"ok":"failed");
@@ -69,9 +69,9 @@ static void fallback(void){
     used=0;sent=false;deadline=SDL_GetTicks()+4000;
 }
 static void launch(int i){
-    if(status==S_START)return;
+    if(status_kind==1)return;
     target=i;
-    status=S_START; dirty=true;status_until=0;
+    status_kind=1; dirty=true;status_until=0;
     reply=0;deadline=SDL_GetTicks()+3500;
     snprintf(payload,sizeof payload,"{\"id\":\"%s\"}",ids[i]);
     context=g_main_context_new();
@@ -80,7 +80,7 @@ static void launch(int i){
         fallback();
 }
 static void poll_launch(Uint32 now){
-    if(status!=S_START)return;
+    if(status_kind!=1)return;
     if(SDL_TICKS_PASSED(now,deadline)){finish(false);return;}
     if(client<0){
         while(!reply && g_main_context_iteration(context,0)){}

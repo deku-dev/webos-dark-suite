@@ -1410,3 +1410,203 @@
   setInterval(refreshStatus, 5000);
   setInterval(checkUiHotReload, 6000);
 })();
+
+// === Unified Trilingual i18n (uk / ru / en + Auto TV locale) ===
+(function () {
+  var MAP = {
+    "Гіроскоп": ["Гироскоп", "Gyroscope"],
+    "Пульт": ["Пульт", "Remote"],
+    "Тачпад": ["Тачпад", "Touchpad"],
+    "Додатки": ["Приложения", "Apps"],
+    "Кіно": ["Кино", "Cinema"],
+    "Ввід": ["Ввод", "Input"],
+    "Опції": ["Опции", "Settings"],
+    "Назад": ["Назад", "Back"],
+    "УТРИМУЙ · 2× ТАП КЛІК": ["УДЕРЖИВАЙ · 2× ТАП КЛИК", "HOLD · 2× TAP CLICK"],
+    "ЗАТИСНИ ДЛЯ РУХУ": ["ЗАЖМИ ДЛЯ ДВИЖЕНИЯ", "HOLD TO MOVE"],
+    "УТРИМУЙ — РУХ": ["УДЕРЖИВАЙ — ДВИЖЕНИЕ", "HOLD — MOVE"],
+    "АКТИВНИЙ · 60 FPS": ["АКТИВЕН · 60 FPS", "ACTIVE · 60 FPS"],
+    "ПОСТІЙНО · 60 FPS": ["ПОСТОЯННО · 60 FPS", "LOCKED · 60 FPS"],
+    "Постійно": ["Постоянно", "Always On"],
+    "Вимк. постійний": ["Выкл. постоянный", "Unlock"],
+    "Комфорт": ["Комфорт", "Comfort"],
+    "Гібрид": ["Гибрид", "Hybrid"],
+    "Класика": ["Классика", "Classic"],
+    "Центр": ["Центр", "Recenter"],
+    "Рух 2.2×": ["Движение 2.2×", "Fast 2.2×"],
+    "Точно 1.0×": ["Точно 1.0×", "Precise 1.0×"],
+    "Води пальцем для курсора · Тап — клік": ["Ведите пальцем для курсора · Тап — клик", "Slide finger to move cursor · Tap to click"],
+    "▲ Прокрутити вгору": ["▲ Прокрутить вверх", "▲ Scroll Up"],
+    "▼ Прокрутити вниз": ["▼ Прокрутить вниз", "▼ Scroll Down"],
+    "ДОДАТКИ ТА ВХОДИ": ["ПРИЛОЖЕНИЯ И ВХОДЫ", "APPS & INPUTS"],
+    "КЛАВІАТУРА ДЛЯ ТБ": ["КЛАВИАТУРА ДЛЯ ТВ", "TV KEYBOARD"],
+    "Відкрий пошук на телевізорі та вводь текст прямо з телефону.": ["Откройте поиск на ТВ и вводите текст прямо с телефона.", "Open search on TV and type directly from your phone."],
+    "Вставити": ["Вставить", "Send"],
+    "Пошук": ["Поиск", "Search"],
+    "ВІДКРИТИ САЙТ НА ТВ": ["ОТКРЫТЬ САЙТ НА ТВ", "OPEN URL ON TV"],
+    "Відкрити на телевізорі": ["Открыть на телевизоре", "Open on TV"],
+    "КОЛЬОРОВІ КНОПКИ ПУЛЬТА": ["ЦВЕТНЫЕ КНОПКИ ПУЛЬТА", "COLOR REMOTE KEYS"],
+    "Зелена — меню YouTube AdFree · Жовта — озвучка в Dark Player": ["Зелёная — меню YouTube AdFree · Жёлтая — озвучка в Dark Player", "Green — YouTube AdFree menu · Yellow — audio track in Dark Player"],
+    "Каталог на ТВ ↗": ["Каталог на ТВ ↗", "TV Catalog ↗"],
+    "Добірка": ["Подборка", "Featured"],
+    "Аніме RU": ["Аниме RU", "Anime"],
+    "Серіали": ["Сериалы", "Series"],
+    "Фільми": ["Фильмы", "Movies"],
+    "Анімація": ["Анимация", "Animation"],
+    "Архів": ["Архив", "Archive"],
+    "Нещодавні": ["Недавние", "Recent"],
+    "Для тебе": ["Для тебя", "For You"],
+    "Очистити": ["Очистить", "Clear"],
+    "Оновлені": ["Обновлённые", "Updated"],
+    "Виходять": ["Выходят", "Ongoing"],
+    "Завершені": ["Завершённые", "Completed"],
+    "За рейтингом": ["По рейтингу", "Top Rated"],
+    "Розклад": ["Расписание", "Schedule"],
+    "Ще аніме": ["Ещё аниме", "More Anime"],
+    "Показати ще": ["Показать ещё", "Load More"],
+    "‹ Каталог": ["‹ Каталог", "‹ Catalog"],
+    "Зберегти": ["Сохранить", "Save"],
+    "Автоперехід": ["Автопереход", "Auto-next"],
+    "Пропуск заставок": ["Пропуск заставок", "Skip Intros"],
+    "▶　Дивитися на ТВ": ["▶　Смотреть на ТВ", "▶　Watch on TV"],
+    "З початку": ["С начала", "Start Over"],
+    "Перейти до пульта": ["Перейти к пульту", "Open Remote"],
+    "USB НАКОПИЧУВАЧІ": ["USB НАКОПИТЕЛИ", "USB DRIVES"],
+    "Мова інтерфейсу (ТВ + Пульт)": ["Язык интерфейса (ТВ + Пульт)", "Interface Language (TV + Remote)"],
+    "Авто": ["Авто", "Auto"],
+    "Чутливість гіроскопа": ["Чувствительность гироскопа", "Gyroscope Sensitivity"],
+    "Налаштування ТВ": ["Настройки ТВ", "TV Settings"],
+    "Швидкі": ["Быстрые", "Quick"],
+    "Екран": ["Экран", "Picture"],
+    "Звук": ["Звук", "Sound"],
+    "Система": ["Система", "System"],
+    "Доступність": ["Доступность", "Access"],
+    "Зчитую налаштування…": ["Загрузка настроек…", "Loading settings…"],
+    "Підсвітка": ["Подсветка", "Backlight"],
+    "Режим зображення": ["Режим изображения", "Picture Mode"],
+    "Вихід звуку": ["Выход звука", "Sound Out"],
+    "Таймер сну": ["Таймер сна", "Sleep Timer"],
+    "Очистити ОЗП": ["Очистить ОЗУ", "Clean RAM"],
+    "Перезапустити": ["Перезагрузить", "Reboot TV"],
+    "Dark Monitor на ТВ ↗": ["Dark Monitor на ТВ ↗", "Dark Monitor on TV ↗"],
+    "Швидка панель на ТВ ↗": ["Быстрая панель на ТВ ↗", "Quick Overlay on TV ↗"],
+    "Усі налаштування LG": ["Все настройки LG", "All LG Settings"],
+    "Вимкнути телевізор?": ["Выключить телевизор?", "Turn off TV?"],
+    "Скасувати": ["Отмена", "Cancel"],
+    "Вимкнути": ["Выключить", "Power Off"],
+    "Підключення...": ["Подключение...", "Connecting..."],
+    "Налаштування": ["Настройки", "Settings"],
+    "Стандартний": ["Стандарт", "Standard"],
+    "Стандарт": ["Стандарт", "Standard"],
+    "Яскравий": ["Яркий", "Vivid"],
+    "Еко": ["Эко", "Eco"],
+    "Ігри": ["Игры", "Game"],
+    "Спорт": ["Спорт", "Sports"],
+    "Експерт 1": ["Эксперт 1", "Expert (Bright)"],
+    "Експерт 2": ["Эксперт 2", "Expert (Dark)"],
+    "Динаміки ТВ": ["Динамики ТВ", "TV Speaker"],
+    "Вимкнено": ["Выкл", "Off"]
+  };
+  var PH = {
+    "tvText": ["Пошуковий запит або текст...", "Поисковый запрос или текст...", "Search query or text..."],
+    "cinTerm": ["Назва фільму або серіалу", "Название фильма или сериала", "Movie, series or anime title..."],
+    "qsCode": ["Код з екрана ТВ", "Код с экрана ТВ", "Code from TV screen"]
+  };
+
+  var curLang = "uk";
+  var prefMode = "auto";
+  var origMap = new WeakMap();
+
+  function tr(uk) {
+    if (!uk || curLang === "uk") return uk;
+    var t = uk.trim();
+    if (MAP[t]) return uk.replace(t, MAP[t][curLang === "ru" ? 0 : 1]);
+    if (curLang === "en") {
+      if (t.indexOf("Безкоштовно") === 0) return t.replace("Безкоштовно", "Free").replace("відео", "videos");
+      if (t.indexOf("Свайп — рух") === 0) return "Swipe — move · 2× — click";
+      if (t === "Краї — скрол") return "Edges — scroll";
+      if (t.indexOf("Оновлено") === 0) return t.replace("Оновлено", "Updated");
+      if (t.indexOf("Готово") === 0) return t.replace("Готово", "Ready");
+    } else if (curLang === "ru") {
+      if (t.indexOf("Безкоштовно") === 0) return t.replace("Безкоштовно", "Бесплатно").replace("відео", "видео");
+      if (t.indexOf("Свайп — рух") === 0) return "Свайп — курсор · 2× — клик";
+      if (t === "Краї — скрол") return "Края — скролл";
+    }
+    return uk;
+  }
+
+  function translateTree(root) {
+    if (!root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      var val = node.nodeValue;
+      if (!val || !val.trim()) continue;
+      var base = origMap.get(node);
+      if (base === undefined) {
+        base = val;
+        origMap.set(node, base);
+      } else if (val !== tr(base) && val !== base) {
+        base = val;
+        origMap.set(node, base);
+      }
+      var next = tr(base);
+      if (node.nodeValue !== next) node.nodeValue = next;
+    }
+    var idx = curLang === "ru" ? 1 : curLang === "en" ? 2 : 0;
+    Object.keys(PH).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.placeholder = PH[id][idx];
+    });
+    document.documentElement.lang = curLang;
+  }
+
+  function syncButtons() {
+    var btns = document.querySelectorAll("#langBar button[data-lang]");
+    btns.forEach(function (b) {
+      var m = b.getAttribute("data-lang");
+      b.classList.toggle("active", prefMode === "auto" ? m === "auto" : m === curLang);
+    });
+  }
+
+  function applyLang(lang, mode) {
+    curLang = (lang === "ru" || lang === "en") ? lang : "uk";
+    if (mode) prefMode = mode;
+    syncButtons();
+    translateTree(document.body);
+  }
+
+  var bar = document.getElementById("langBar");
+  if (bar) {
+    bar.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button[data-lang]") : null;
+      if (!b) return;
+      var chosen = b.getAttribute("data-lang");
+      try { localStorage.setItem("lg_ui_lang_mode", chosen); } catch (_) {}
+      fetch("/r/lang", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang: chosen })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.ok && d.lang) {
+          applyLang(d.lang, chosen === "auto" ? "auto" : "manual");
+          var rf = document.getElementById("qsRefresh");
+          if (rf) rf.click();
+        }
+      }).catch(function () {});
+    });
+  }
+
+  var mo = new MutationObserver(function () {
+    if (curLang !== "uk") translateTree(document.body);
+  });
+  mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+
+  try { prefMode = localStorage.getItem("lg_ui_lang_mode") || "auto"; } catch (_) {}
+  fetch("/r/lang", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.ok && d.lang) applyLang(d.lang, prefMode);
+    })
+    .catch(function () {});
+})();

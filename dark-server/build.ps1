@@ -8,5 +8,5 @@ try {
     if($LASTEXITCODE){ throw 'Rust build failed' }
     & $cargo test --no-run --release --locked --target $target
     if($LASTEXITCODE){ throw 'Rust test build failed' }
-    Copy-Item "target/$target/release/dark-server" '../packages/dark-server-1.5.3-arm'
+    Copy-Item "target/$target/release/dark-server" '../packages/dark-server-1.6.0-arm'
 } finally {Pop-Location}

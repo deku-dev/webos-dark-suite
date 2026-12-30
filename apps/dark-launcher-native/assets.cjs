@@ -37,29 +37,63 @@ function mask(name,w,h,content) {
   masks.push({name,w:rows[0].length,h:rows.length,rows});
 }
 function label(name,value,size,weight=400,spacing=0){
-  mask(name,600,size*2,'<text x="4" y="'+Math.round(size*1.3)+'" font-family="LG Smart UI" font-size="'+size+'" font-weight="'+weight+'" letter-spacing="'+spacing+'">'+value+'</text>');
+  const esc = String(value).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  mask(name,600,size*2,'<text x="4" y="'+Math.round(size*1.3)+'" font-family="LG Smart UI" font-size="'+size+'" font-weight="'+weight+'" letter-spacing="'+spacing+'">'+esc+'</text>');
 }
-ordered.forEach(([,id,title,desc,icon],i)=>{
+const TEXTS = {
+  uk: {
+    names: ["YouTube","Кіно","Dark Player 3","Dark Browser","Налаштування","Швидка панель","Очищення ОЗП","HDMI 1","HDMI 2 · ARC","HDMI 3","Телетрансляція","Screen Share","Homebrew","LG Apps","Вибір Home"],
+    descs: ["Відео та стріми","Фільми, серіали та аніме","Відео, музика та фото з USB"],
+    weeks: ["Неділя","Понеділок","Вівторок","Середа","Четвер","П’ятниця","Субота"],
+    months: "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня".split(" "),
+    nav: "Навігація", open: "Відкрити", shortcut: "Швидкий запуск",
+    ready: "Готово", start: "Відкриваю…", failed: "Не вдалося відкрити застосунок"
+  },
+  ru: {
+    names: ["YouTube","Кино","Dark Player 3","Dark Browser","Настройки","Быстрая панель","Очистка ОЗУ","HDMI 1","HDMI 2 · ARC","HDMI 3","ТВ-каналы","Screen Share","Homebrew","LG Apps","Выбор Home"],
+    descs: ["Видео и стримы","Фильмы, сериалы и аниме","Видео, музыка и фото с USB"],
+    weeks: ["Воскресенье","Понедельник","Вторник","Среда","Четверг","Пятница","Суббота"],
+    months: "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "),
+    nav: "Навигация", open: "Открыть", shortcut: "Быстрый запуск",
+    ready: "Готово", start: "Открываю…", failed: "Не удалось открыть приложение"
+  },
+  en: {
+    names: ["YouTube","Cinema","Dark Player 3","Dark Browser","Settings","Quick Panel","Clean RAM","HDMI 1","HDMI 2 · ARC","HDMI 3","Live TV","Screen Share","Homebrew","LG Apps","Home Chooser"],
+    descs: ["Videos & live streams","Movies, series & anime","USB video, music & photos"],
+    weeks: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    months: "January February March April May June July August September October November December".split(" "),
+    nav: "Navigate", open: "Open", shortcut: "Quick launch",
+    ready: "Ready", start: "Launching…", failed: "Failed to launch app"
+  }
+};
+const LANGS = ['uk', 'ru', 'en'];
+
+ordered.forEach(([,id,,,icon],i)=>{
   const n=i<3?78:i<7?40:31;
   mask('ICON_'+i,n,n,icon.replace('<svg ','<svg width="'+n+'" height="'+n+'" stroke="white" color="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" '));
-  label('NAME_'+i,title,i<3?46:i<7?29:24,600);
-  if(i<3) label('DESC_'+i,desc,25);
 });
+for(let L=0;L<3;L++){
+  const t = TEXTS[LANGS[L]];
+  for(let i=0;i<15;i++){
+    label('L'+L+'_NAME_'+i, t.names[i], i<3?46:i<7?29:24, 600);
+    if(i<3) label('L'+L+'_DESC_'+i, t.descs[i], 25);
+  }
+  t.weeks.forEach((d,i)=>label('L'+L+'_WEEK_'+i, d+',', 24));
+  t.months.forEach((s,i)=>label('L'+L+'_MONTH_'+i, s, 24));
+  label('L'+L+'_NAV', t.nav, 21);
+  label('L'+L+'_OPEN', t.open, 21);
+  label('L'+L+'_SHORTCUT', t.shortcut, 21);
+  label('L'+L+'_READY', t.ready, 20);
+  label('L'+L+'_START', t.start, 20);
+  label('L'+L+'_FAILED', t.failed, 20);
+}
 for(let i=0;i<10;i++) label('KEY_'+i,String(i),21,600);
 for(let i=0;i<11;i++) label('CLOCK_'+i,i===10?':':String(i),78,300);
-['Неділя','Понеділок','Вівторок','Середа','Четвер','П’ятниця','Субота'].forEach((d,i)=>label('WEEK_'+i,d+',',24));
 for(let i=0;i<31;i++) label('DAY_'+i,String(i+1),24);
-'січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня'.split(' ').forEach((s,i)=>label('MONTH_'+i,s,24));
 label('BRAND','DARK LAUNCHER',25,600,4);
 label('MODEL','LG 55UR78006LK',19,400,1.5);
-label('NAV','Навігація',21);
 label('OK','OK',18,600);
-label('OPEN','Відкрити',21);
 label('NUM','0–9',18,600);
-label('SHORTCUT','Швидкий запуск',21);
-label('READY','Готово',20);
-label('START','Відкриваю…',20);
-label('FAILED','Не вдалося відкрити застосунок',20);
 mask('ARROWS',70,16,'<path fill="none" stroke="white" stroke-width="2" d="M11 3L6 8l5 5M21 10l5-5 5 5M39 6l5 5 5-5M59 3l5 5-5 5"/>');
 for(const r of [8,14,20]) mask('BOX_'+r,2*r+2,2*r+2,'<rect width="100%" height="100%" rx="'+r+'"/>');
 let x=1,y=1,row=0;

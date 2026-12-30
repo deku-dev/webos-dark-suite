@@ -1,6 +1,6 @@
 {
   "id": "com.deku.darkplayer.native",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "vendor": "Deku",
   "type": "native",
   "main": "dark-player",

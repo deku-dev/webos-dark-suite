@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon.png" />
   <title>LG Dark Remote</title>
-  <link rel="stylesheet" href="/style.css?v=ssap451" />
+  <link rel="stylesheet" href="/style.css?v=ssap460" />
 </head>
 <body>
   <div class="app">
@@ -235,6 +235,15 @@
     </section>
 
     <section id="tabSettings" class="tab-pane" aria-labelledby="quickTitle">
+      <div class="card qs-card" id="langCard">
+        <div class="qs-line"><span id="langTitle">Мова інтерфейсу (ТВ + Пульт)</span></div>
+        <div id="langBar" class="seg-3" style="grid-template-columns:repeat(4,1fr)">
+          <button type="button" class="msw" data-lang="auto">Авто</button>
+          <button type="button" class="msw active" data-lang="uk">UK</button>
+          <button type="button" class="msw" data-lang="ru">RU</button>
+          <button type="button" class="msw" data-lang="en">EN</button>
+        </div>
+      </div>
       <div class="card qs-card" id="remotePrefs">
         <label for="gyroSens">Чутливість гіроскопа</label>
           <div class="gyro-sens">
@@ -348,6 +357,6 @@
     </form>
   </dialog>
   <div id="toast" class="toast"></div>
-  <script src="/app.js?v=ssap451"></script>
+  <script src="/app.js?v=ssap460"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
   <img alt="Native TV Apps" src="https://img.shields.io/badge/TV%20Apps-C%20%2B%20SDL2%2FGLES2-5e5ce6?style=flat-square" />
   <img alt="Backend" src="https://img.shields.io/badge/Server-Rust%20ARMv7%20(1.2%20MB)-orange?style=flat-square" />
   <img alt="Android Remote" src="https://img.shields.io/badge/Android%20APK-29%20KB%20Native-30d158?style=flat-square" />
+  <img alt="Languages" src="https://img.shields.io/badge/Languages-EN%20%7C%20UK%20%7C%20RU%20(Auto)-6366f1?style=flat-square" />
   <img alt="License" src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
 </p>
 
@@ -115,12 +116,12 @@ Entry-level and mid-range LG Smart TVs (such as the **LG 55UR78006LK** with α5 
 
 | App | App ID | Tech | Version | Highlights |
 |---|---|---|---|---|
-| **Dark Launcher 2** | `com.deku.darklauncher.native` | C + SDL2 / GLES2 | `2.3.0` | Native Home (via Home Chooser). Numeric shortcuts `0–9`, Air-Mouse & D-Pad, 9.6 MB PSS. |
-| **Dark Player 3** | `com.deku.darkplayer.native` | C + SDL2 + uMediaServer | `3.2.0` | Hardware-accelerated USB & online player, resume tracking, audio/subtitle switching, manual/auto opening skip. |
-| **Dark Cinema Native** | `com.deku.darkcinema.native` | C + SDL2 / GLES2 | `4.2.0` | Fast native catalog (10 posters/page, bookmarks, resume sync, AniLiberty + official YouTube + Internet Archive + YummyAnime). |
-| **Dark Settings** | `com.deku.darksettings` | C + SDL2 / GLES2 | `2.0.0` | Native fullscreen TV settings (Picture, Sound, System, Accessibility — up to 50 live parameters, **10.2 MB PSS**, zero Chromium). |
-| **Dark Overlay** | `com.deku.darkoverlay` | C + SDL2 (Wayland Overlay) | `2.0.0` | Native transparent floating quick-control panel (`_WEBOS_WINDOW_TYPE_OVERLAY`, **8.7 MB PSS**, Backlight, Picture Mode, Audio Output, Sleep Timer). |
-| **Dark Monitor** | `com.deku.darkmonitor` | C + SDL2 (Wayland Overlay) | `2.0.0` | Native on-demand transparent HUD (`_WEBOS_WINDOW_TYPE_OVERLAY`, **8.7 MB PSS**): CPU %, RAM, Wi-Fi/ETH Mbps, active VDEC resolution & FPS. |
+| **Dark Launcher 2** | `com.deku.darklauncher.native` | C + SDL2 / GLES2 | `2.4.0` | Native Home (via Home Chooser). Numeric shortcuts `0–9`, Air-Mouse & D-Pad, `UK/RU/EN` auto-locale, 9.6 MB PSS. |
+| **Dark Player 3** | `com.deku.darkplayer.native` | C + SDL2 + uMediaServer | `3.3.0` | Hardware-accelerated USB & online player, resume tracking, audio/subtitle switching, manual/auto opening skip, `UK/RU/EN`. |
+| **Dark Cinema Native** | `com.deku.darkcinema.native` | C + SDL2 / GLES2 | `4.3.0` | Fast native catalog (10 posters/page, bookmarks, resume sync, AniLiberty + official YouTube + Internet Archive + YummyAnime), `UK/RU/EN`. |
+| **Dark Settings** | `com.deku.darksettings` | C + SDL2 / GLES2 | `2.1.0` | Native fullscreen TV settings (50 live Luna parameters, **10.2 MB PSS**, built-in `UK/RU/EN` language toggle, zero Chromium). |
+| **Dark Overlay** | `com.deku.darkoverlay` | C + SDL2 (Wayland Overlay) | `2.1.0` | Native transparent floating quick-control panel (`_WEBOS_WINDOW_TYPE_OVERLAY`, **8.7 MB PSS**, `UK/RU/EN`). |
+| **Dark Monitor** | `com.deku.darkmonitor` | C + SDL2 (Wayland Overlay) | `2.1.0` | Native on-demand transparent HUD (`_WEBOS_WINDOW_TYPE_OVERLAY`, **8.7 MB PSS**, `UK/RU/EN`): CPU %, RAM, Wi-Fi/ETH Mbps, active VDEC resolution & FPS. |
 | **Dark Episodes** | `com.deku.darkepisodes` | Vanilla JS | `1.1.0` | YummyAnime episode & voiceover selector with embedded player support. |
 | **Dark Browser** | `com.deku.darkbrowser` | Vanilla JS | `1.0.0` | Minimalist bookmarks launcher for LG Browser / TinyBrowser. |
 | **Dark Screen Saver** | `com.webos.app.screensaver` | HTML/CSS (bind-mount) | `3.0.1` | 2 KB pitch-black drifting clock replacing the 84 MB Flutter screensaver (`closeOnBackground: true`). |
@@ -128,7 +129,8 @@ Entry-level and mid-range LG Smart TVs (such as the **LG 55UR78006LK** with α5 
 
 ### TV Backend & System Tweaks
 
-- **`dark-server/` (Rust `1.5.3`, static ARMv7 musl, ~1.2 MB PSS):**
+- **`dark-server/` (Rust `1.6.0`, static ARMv7 musl, ~1.2 MB PSS):**
+  - **Automatic TV Locale Detection (`EN` / `UK` / `RU`):** Reads the TV's webOS UI locale & region (`localeInfo` / `country`) automatically on first boot, with instant 1-tap override (`Auto / UK / RU / EN`) synced across all TV apps and the Phone Remote via `/api/lang` & `/r/lang`.
   - `127.0.0.1:18888` — Local USB drive scanner (reads real hardware vendor/model + UTF-8 volume labels, hides EFI/MSR/system partitions), HTTP Range streamer with **zero-copy in-RAM MKV `Attachments → Void (0xEC)` header patching**, SRT→WebVTT conversion, HLS→MPEG-TS proxy, Luna settings/monitor/cinema endpoints.
   - `0.0.0.0:8888` — Hosts the Phone Remote PWA, REST control API, live OTA `/r/ui-version` hot-reload, and APK self-updater `/r/apk-version`.
   - `0.0.0.0:8889` (UDP) — 60 Hz ultra-low-latency Air-Mouse listener bridged directly to the local webOS SSAP Pointer WebSocket (`ws://127.0.0.1:3000`).

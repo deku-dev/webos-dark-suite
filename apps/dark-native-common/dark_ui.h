@@ -430,3 +430,30 @@ static Json *local_http_json(const char *method, const char *path, const char *x
     free(buf);
     return res;
 }
+
+// Unified trilingual i18n (0=uk, 1=ru, 2=en), synced with dark-server /api/lang
+static int g_lang = 0;
+
+static inline const char *T(const char *uk, const char *ru, const char *en) {
+    return g_lang == 1 ? ru : (g_lang == 2 ? en : uk);
+}
+
+static void ui_fetch_lang(void) {
+    Json *j = local_http_json("GET", "/api/lang", NULL, NULL, 1500);
+    if (j) {
+        const char *l = jstr(j, "lang");
+        if (!strcmp(l, "ru")) g_lang = 1;
+        else if (!strcmp(l, "en")) g_lang = 2;
+        else g_lang = 0;
+        json_object_put(j);
+    }
+}
+
+static inline void ui_set_lang(int next) {
+    g_lang = (next % 3 + 3) % 3;
+    static const char *CODES[3] = {"uk", "ru", "en"};
+    char body[32];
+    snprintf(body, sizeof body, "{\"lang\":\"%s\"}", CODES[g_lang]);
+    Json *j = local_http_json("POST", "/api/lang", NULL, body, 2000);
+    if (j) json_object_put(j);
+}

@@ -5,8 +5,17 @@
 
 enum { M_NAV = 0, M_ROWS = 1, M_CHOICES = 2, M_RANGE = 3 };
 
-static const char *GROUP_IDS[4]    = {"picture", "sound", "system", "access"};
-static const char *GROUP_LABELS[5] = {"Зображення", "Звук", "Система", "Доступність", "Усі налаштування LG"};
+static const char *GROUP_IDS[4] = {"picture", "sound", "system", "access"};
+
+static const char *group_label_i18n(int i) {
+    switch (i) {
+    case 0: return T("Зображення", "Изображение", "Picture");
+    case 1: return T("Звук", "Звук", "Sound");
+    case 2: return T("Система", "Система", "System");
+    case 3: return T("Доступність", "Спецвозможности", "Accessibility");
+    default: return T("Усі налаштування LG", "Все настройки LG", "All LG Settings");
+    }
+}
 
 static bool g_running = true;
 static bool g_dirty = true;
@@ -28,6 +37,7 @@ static Json *g_panel = NULL; // response from /api/settings/panel
 static char g_status[160] = "";
 static bool g_status_err = false;
 
+static const SDL_Rect BTN_LANG    = {1432, 56, 134, 66};
 static const SDL_Rect BTN_REFRESH = {1586, 56, 158, 66};
 static const SDL_Rect BTN_EXIT    = {1764, 56, 66, 66};
 static const SDL_Rect BTN_MINUS   = {760, 560, 96, 80};
@@ -75,16 +85,16 @@ static bool on_lg_launched(LSHandle *h, LSMessage *msg, void *unused) {
     (void)h; (void)unused;
     Json *j = json_tokener_parse(LSMessageGetPayload(msg));
     if (jbool(j, "returnValue")) g_running = false;
-    else set_status("Не вдалося відкрити меню LG", true);
+    else set_status(T("Не вдалося відкрити меню LG", "Не удалось открыть меню LG", "Failed to open LG Settings"), true);
     if (j) json_object_put(j);
     return true;
 }
 
 static void open_lg_settings(void) {
-    set_status("Відкриваю меню LG…", false);
+    set_status(T("Відкриваю меню LG…", "Открываю меню LG…", "Opening LG Settings…"), false);
     if (!LSCallOneReply(g_bus, "luna://com.webos.applicationManager/launch",
                         "{\"id\":\"com.palm.app.settings\"}", on_lg_launched, NULL, NULL, NULL)) {
-        set_status("Не вдалося відкрити меню LG", true);
+        set_status(T("Не вдалося відкрити меню LG", "Не удалось открыть меню LG", "Failed to open LG Settings"), true);
     }
 }
 
@@ -98,7 +108,7 @@ static void load_group(int idx, int next_mode, const char *feedback, bool fb_err
     g_group = idx;
     g_tab = idx;
     g_mode = M_NAV;
-    set_status("Зчитую налаштування…", false);
+    set_status(T("Зчитую налаштування…", "Загрузка настроек…", "Loading settings…"), false);
     render();
 
     char path[128];
@@ -121,7 +131,9 @@ static void load_group(int idx, int next_mode, const char *feedback, bool fb_err
         if (g_panel) { json_object_put(g_panel); g_panel = NULL; }
         g_row = 0; g_row_top = 0;
         g_mode = M_NAV;
-        set_status("Параметри недоступні. Натисни OK, щоб повторити.", true);
+        set_status(T("Параметри недоступні. Натисни OK, щоб повторити.",
+                     "Параметры недоступны. Нажмите OK для повтора.",
+                     "Settings unavailable. Press OK to retry."), true);
     }
 }
 
@@ -158,7 +170,7 @@ static void save_choice_value(const char *val) {
 
     const char *key = jstr(it, "key");
     bool is_sound = !strcmp(key, "soundOutput");
-    set_status("Застосовую…", false);
+    set_status(T("Застосовую…", "Применяю…", "Applying…"), false);
     render();
 
     Json *body = json_object_new_object();
@@ -174,7 +186,7 @@ static void save_choice_value(const char *val) {
     bool ok = res && jbool(res, "ok");
     if (res) json_object_put(res);
     if (ok && is_sound) usleep(850000);
-    load_group(g_group, M_ROWS, ok ? "" : "ТВ не підтвердив зміну", !ok);
+    load_group(g_group, M_ROWS, ok ? "" : T("ТВ не підтвердив зміну", "ТВ не подтвердил изменение", "TV did not confirm change"), !ok);
 }
 
 static void save_range_value(int val) {
@@ -183,7 +195,7 @@ static void save_range_value(int val) {
     if ((int)jnum(it, "value") == val) { g_mode = M_ROWS; g_dirty = true; return; }
 
     const char *key = jstr(it, "key");
-    set_status("Застосовую…", false);
+    set_status(T("Застосовую…", "Применяю…", "Applying…"), false);
     render();
 
     Json *body = json_object_new_object();
@@ -198,7 +210,7 @@ static void save_range_value(int val) {
 
     bool ok = res && jbool(res, "ok");
     if (res) json_object_put(res);
-    load_group(g_group, M_ROWS, ok ? "" : "ТВ не підтвердив зміну", !ok);
+    load_group(g_group, M_ROWS, ok ? "" : T("ТВ не підтвердив зміну", "ТВ не подтвердил изменение", "TV did not confirm change"), !ok);
 }
 
 static void choose_section(int idx) {
@@ -237,9 +249,11 @@ static void render(void) {
     SDL_RenderClear(g_ren);
 
     // Header
-    ui_text("Налаштування", 4, 88, 88, 600, -1, C_WHITE);
+    ui_text(T("Налаштування", "Настройки", "Settings"), 4, 88, 88, 600, -1, C_WHITE);
+    ui_rbox_border(BTN_LANG.x, BTN_LANG.y, BTN_LANG.w, BTN_LANG.h, 16, C_BORDER, C_SURFACE, 1);
+    ui_text(T("Мова: UK", "Язык: RU", "Lang: EN"), 1, BTN_LANG.x + BTN_LANG.w / 2, BTN_LANG.y + 33, 120, 0, C_LILAC);
     ui_rbox_border(BTN_REFRESH.x, BTN_REFRESH.y, BTN_REFRESH.w, BTN_REFRESH.h, 16, C_BORDER, C_SURFACE, 1);
-    ui_text("Оновити", 1, BTN_REFRESH.x + BTN_REFRESH.w / 2, BTN_REFRESH.y + 33, 140, 0, C_WHITE);
+    ui_text(T("Оновити", "Обновить", "Refresh"), 1, BTN_REFRESH.x + BTN_REFRESH.w / 2, BTN_REFRESH.y + 33, 140, 0, C_WHITE);
     ui_rbox_border(BTN_EXIT.x, BTN_EXIT.y, BTN_EXIT.w, BTN_EXIT.h, 16, C_BORDER, C_SURFACE, 1);
     ui_text("×", 3, BTN_EXIT.x + 33, BTN_EXIT.y + 31, 50, 0, C_WHITE);
 
@@ -261,9 +275,11 @@ static void render(void) {
             snprintf(num, sizeof num, "%d", i + 1);
             ui_rbox(rc.x + 18, rc.y + 21, 34, 34, 8, active || focused ? 0x3b3870 : 0x1c1d2a);
             ui_text(num, 0, rc.x + 35, rc.y + 38, 30, 0, active || focused ? C_WHITE : C_GREY);
-            ui_text(GROUP_LABELS[i], 2, rc.x + 68, rc.y + 38, rc.w - 86, -1, col);
+            ui_text(group_label_i18n(i), 2, rc.x + 68, rc.y + 38, rc.w - 86, -1, col);
         } else {
-            ui_text("↗  Усі налаштування LG", 2, rc.x + 24, rc.y + 38, rc.w - 48, -1, focused ? C_WHITE : C_GREY);
+            char lgb[96];
+            snprintf(lgb, sizeof lgb, "↗  %s", group_label_i18n(4));
+            ui_text(lgb, 2, rc.x + 24, rc.y + 38, rc.w - 48, -1, focused ? C_WHITE : C_GREY);
         }
     }
 
@@ -273,7 +289,7 @@ static void render(void) {
     // Right Pane Header
     const char *heading = (g_mode == M_CHOICES || g_mode == M_RANGE) && cur_item()
                               ? jstr(cur_item(), "label")
-                              : GROUP_LABELS[g_group];
+                              : group_label_i18n(g_group);
     ui_text(heading, 3, 646, 206, 980, -1, C_WHITE);
 
     char cnt[32] = "";
@@ -307,7 +323,7 @@ static void render(void) {
         ui_text("+", 4, BTN_PLUS.x + BTN_PLUS.w / 2, BTN_PLUS.y + BTN_PLUS.h / 2 - 2, 60, 0, C_WHITE);
 
         ui_rbox(BTN_APPLY.x, BTN_APPLY.y, BTN_APPLY.w, BTN_APPLY.h, 18, C_WHITE);
-        ui_text("Застосувати", 2, BTN_APPLY.x + BTN_APPLY.w / 2, BTN_APPLY.y + BTN_APPLY.h / 2, 260, 0, C_INK);
+        ui_text(T("Застосувати", "Применить", "Apply"), 2, BTN_APPLY.x + BTN_APPLY.w / 2, BTN_APPLY.y + BTN_APPLY.h / 2, 260, 0, C_INK);
     } else if (g_mode == M_CHOICES && cur_item()) {
         Json *opts = jget(cur_item(), "options");
         int n = jlen(opts);
@@ -322,7 +338,7 @@ static void render(void) {
             else ui_rbox(rc.x, rc.y, rc.w, rc.h, 16, C_ROW);
 
             ui_text(jstr(o, "label"), 2, rc.x + 28, rc.y + 41, rc.w - 160, -1, C_WHITE);
-            if (chosen) ui_text("✓  Активно", 1, rc.x + rc.w - 28, rc.y + 41, 180, 1, C_LILAC);
+            if (chosen) ui_text(T("✓  Активно", "✓  Активно", "✓  Active"), 1, rc.x + rc.w - 28, rc.y + 41, 180, 1, C_LILAC);
         }
         if (n > VISIBLE_ROWS) {
             int h = SDL_max(40, 658 * VISIBLE_ROWS / n);
@@ -366,11 +382,22 @@ static void render(void) {
 
     // Footer
     ui_rect(88, 956, 1744, 1, 0x242535, 255);
-    const char *hint = g_mode == M_NAV     ? "▲ ▼  Розділ     OK  Відкрити     1–4  Швидкий перехід     Назад  Закрити"
-                     : g_mode == M_ROWS    ? "▲ ▼  Параметр     OK  Змінити     ◀  До розділів"
-                     : g_mode == M_CHOICES ? "▲ ▼  Вибрати     OK  Застосувати     Назад  Скасувати"
-                                           : "◀ ▶  Крок     ▲ ▼  ×10     OK  Застосувати     Назад  Скасувати";
-    ui_text(hint, 0, 88, 1004, 1180, -1, C_GREY);
+    const char *hint = g_mode == M_NAV
+        ? T("▲ ▼  Розділ     OK  Відкрити     1–4  Розділи     0  Мова     Назад  Закрити",
+            "▲ ▼  Раздел     OK  Открыть     1–4  Разделы     0  Язык     Назад  Закрыть",
+            "▲ ▼  Section     OK  Open     1–4  Sections     0  Language     Back  Close")
+        : g_mode == M_ROWS
+        ? T("▲ ▼  Параметр     OK  Змінити     ◀  До розділів",
+            "▲ ▼  Параметр     OK  Изменить     ◀  К разделам",
+            "▲ ▼  Setting     OK  Edit     ◀  Sections")
+        : g_mode == M_CHOICES
+        ? T("▲ ▼  Вибрати     OK  Застосувати     Назад  Скасувати",
+            "▲ ▼  Выбрать     OK  Применить     Назад  Отмена",
+            "▲ ▼  Select     OK  Apply     Back  Cancel")
+        : T("◀ ▶  Крок     ▲ ▼  ×10     OK  Застосувати     Назад  Скасувати",
+            "◀ ▶  Шаг     ▲ ▼  ×10     OK  Применить     Назад  Отмена",
+            "◀ ▶  Step     ▲ ▼  ×10     OK  Apply     Back  Cancel");
+    ui_text(hint, 0, 88, 1004, 1280, -1, C_GREY);
     if (*g_status) {
         ui_text(g_status, 1, 1832, 1004, 540, 1, g_status_err ? C_RED : C_LILAC);
     }
@@ -382,6 +409,7 @@ static void render(void) {
 static void handle_mouse(int x, int y, bool click) {
     if (click) {
         if (pt_in(BTN_EXIT, x, y)) { g_running = false; return; }
+        if (pt_in(BTN_LANG, x, y)) { ui_set_lang(g_lang + 1); ui_clear_labels(); load_group(g_group, g_mode == M_NAV ? M_NAV : M_ROWS, "", false); return; }
         if (pt_in(BTN_REFRESH, x, y)) { load_group(g_group, M_ROWS, "", false); return; }
     }
     for (int i = 0; i < 5; i++) {
@@ -433,6 +461,7 @@ static void handle_mouse(int x, int y, bool click) {
 static void handle_key(KeyLG e) {
     SDL_Keycode k = e.keysym.sym;
     if (is_back_key(e)) { if (!e.repeat) go_back(); return; }
+    if (!e.repeat && (k == SDLK_0 || k == SDLK_KP_0)) { ui_set_lang(g_lang + 1); ui_clear_labels(); load_group(g_group, g_mode == M_NAV ? M_NAV : M_ROWS, "", false); return; }
     if (!e.repeat && k >= SDLK_1 && k <= SDLK_4) { choose_section(k - SDLK_1); return; }
     if (!e.repeat && k >= SDLK_KP_1 && k <= SDLK_KP_4) { choose_section(k - SDLK_KP_1); return; }
 
@@ -471,6 +500,7 @@ static void handle_event(SDL_Event *e) {
         g_running = false;
         break;
     case SDL_APP_DIDENTERFOREGROUND:
+        ui_fetch_lang();
         load_group(g_group, M_NAV, "", false);
         break;
     case SDL_WINDOWEVENT:
@@ -510,6 +540,7 @@ int main(int argc, char **argv) {
     (void)argc; (void)argv;
     if (!ui_init(APP_ID, false)) return 1;
 
+    ui_fetch_lang();
     load_group(0, M_NAV, "", false);
 
     while (g_running) {

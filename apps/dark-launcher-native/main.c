@@ -1,8 +1,13 @@
 #include <SDL.h>
+#include <arpa/inet.h>
+#include <netinet/in.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <sys/socket.h>
+#include <sys/time.h>
 #include <time.h>
 #include <unistd.h>
 #include "sprites.h"
@@ -13,15 +18,43 @@
 #define MUTED 0xa0a0b0
 #define COUNT 15
 #define RGB(c) ((c)>>16)&255, ((c)>>8)&255, (c)&255
+#define LANG_STRIDE (S_L1_NAME_0 - S_L0_NAME_0)
+#define LS(base) ((base) + lang * LANG_STRIDE)
+#define S_READY  LS(S_L0_READY)
+#define S_START  LS(S_L0_START)
+#define S_FAILED LS(S_L0_FAILED)
 
 extern int uncompress(unsigned char *,unsigned long *,const unsigned char *,unsigned long);
 static SDL_Renderer *renderer;
 static SDL_Texture *atlas;
-static int focus, status=S_READY;
+static int lang = 0; // 0=uk, 1=ru, 2=en
+static int focus, status_kind = 0; // 0=ready, 1=start, 2=failed
 static Uint32 status_until;
 static bool dirty=true, running=true;
 static FILE *logfile;
 #define LOG(...) do { if(logfile){fprintf(logfile,__VA_ARGS__);fputc('\n',logfile);fflush(logfile);} }while(0)
+
+static void fetch_lang(void){
+    int fd=socket(AF_INET,SOCK_STREAM,0);
+    if(fd<0)return;
+    struct timeval tv={0,400000};
+    setsockopt(fd,SOL_SOCKET,SO_RCVTIMEO,&tv,sizeof tv);
+    setsockopt(fd,SOL_SOCKET,SO_SNDTIMEO,&tv,sizeof tv);
+    struct sockaddr_in a={.sin_family=AF_INET,.sin_port=htons(18888),.sin_addr={htonl(INADDR_LOOPBACK)}};
+    if(connect(fd,(struct sockaddr*)&a,sizeof a)==0){
+        const char *req="GET /api/lang HTTP/1.1\r\nHost: 127.0.0.1:18888\r\nConnection: close\r\n\r\n";
+        if(send(fd,req,strlen(req),0)>0){
+            char buf[512]; size_t tot=0; ssize_t n;
+            while(tot+1<sizeof buf && (n=recv(fd,buf+tot,sizeof buf-1-tot,0))>0) tot+=(size_t)n;
+            if(tot>0){
+                buf[tot]=0;
+                int next=strstr(buf,"\"ru\"")?1:strstr(buf,"\"en\"")?2:0;
+                if(next!=lang){lang=next;dirty=true;}
+            }
+        }
+    }
+    close(fd);
+}
 
 static bool load_atlas(void){
     unsigned long length=ATLAS_W*ATLAS_H;
@@ -73,7 +106,9 @@ static void tile(int i){
     bool on=i==focus, hero=i<3;
     SDL_Rect b=bounds(i);
     int x=b.x,y=b.y,w=b.w,h=b.h,r=hero?20:14;
-    int icon=hero?S_ICON_0+i*3:S_ICON_3+(i-3)*2;
+    int icon=S_ICON_0+i;
+    int name=LS(hero?(S_L0_NAME_0+i*2):(S_L0_NAME_3+(i-3)));
+    int desc=hero?(name+1):0;
     int ink=on?0x101016:LIGHT;
     static const int colors[]={0xff7178,0xb7a1ff,0x79cfc6};
     static const int panels[]={0x21171b,0x211c32,0x132324};
@@ -81,11 +116,11 @@ static void tile(int i){
     if(!on)box(x+2,y+2,w-4,h-4,r,hero?panels[i]:i<7?0x181820:0x111116);
     if(hero){
         center(icon,x+74,y+74,on?ink:colors[i]);
-        shape(icon+1,x+42,y+202,ink);
-        shape(icon+2,x+42,y+254,on?0x50505e:0xbcbcca);
+        shape(name,x+42,y+202,ink);
+        shape(desc,x+42,y+254,on?0x50505e:0xbcbcca);
     }else{
         center(icon,x+45,y+h/2,on?ink:0xaaaab9);
-        shape(icon+1,x+84,y+h/2,on||i<7?ink:0xc4c4d0);
+        shape(name,x+84,y+h/2,on||i<7?ink:0xc4c4d0);
     }
     for(int n=0;n<10;n++)if(shortcuts[n]==i){
         int cx=x+w-(hero?57:42),cy=y+(hero?56:h/2);
@@ -112,7 +147,7 @@ static void render(struct tm *now){
         int w=i==2?18:42;
         center(S_CLOCK_0+digits[i],x-w/2,101,LIGHT); x-=w;
     }
-    int date[]={S_MONTH_0+now->tm_mon,S_DAY_0+now->tm_mday-1,S_WEEK_0+now->tm_wday};
+    int date[]={LS(S_L0_MONTH_0)+now->tm_mon,S_DAY_0+now->tm_mday-1,LS(S_L0_WEEK_0)+now->tm_wday};
     x=1824;
     for(int i=0;i<3;i++){
         x-=rects[date[i]].w;
@@ -120,10 +155,11 @@ static void render(struct tm *now){
     }
     for(int i=0;i<COUNT;i++) tile(i);
     line(96,946,1728,2,0x22222a);
-    keycap(96,90,S_ARROWS,S_NAV);
-    keycap(332,56,S_OK,S_OPEN);
-    keycap(540,60,S_NUM,S_SHORTCUT);
-    shape(status,1824-rects[status].w,991,status==S_FAILED?0xff9999:MUTED);
+    keycap(96,90,S_ARROWS,LS(S_L0_NAV));
+    keycap(332,56,S_OK,LS(S_L0_OPEN));
+    keycap(540,60,S_NUM,LS(S_L0_SHORTCUT));
+    int st_sp = status_kind==1 ? S_START : status_kind==2 ? S_FAILED : S_READY;
+    shape(st_sp,1824-rects[st_sp].w,991,status_kind==2?0xff9999:MUTED);
     SDL_RenderPresent(renderer);
     dirty=false;
 }
@@ -162,7 +198,7 @@ typedef struct {
 static void event(SDL_Event *e){
     switch(e->type){
     case SDL_QUIT: case SDL_APP_TERMINATING: running=false;break;
-    case SDL_APP_DIDENTERFOREGROUND:dirty=true;break;
+    case SDL_APP_DIDENTERFOREGROUND:fetch_lang();dirty=true;break;
     case SDL_WINDOWEVENT:
         if(e->window.event==SDL_WINDOWEVENT_CLOSE)running=false;
         if(e->window.event==SDL_WINDOWEVENT_EXPOSED || e->window.event==SDL_WINDOWEVENT_FOCUS_GAINED ||
@@ -212,14 +248,15 @@ int main(int argc,char **argv){
     SDL_GetRendererOutputSize(renderer,&width,&height);
     LOG("%s %dx%d",ri.name,width,height);
     SDL_ShowCursor(SDL_ENABLE);
+    fetch_lang();
     time_t minute=-1;
     while(running){
         time_t t=time(NULL);
-        if(t/60!=minute){minute=t/60;dirty=true;}
+        if(t/60!=minute){minute=t/60;fetch_lang();dirty=true;}
         Uint32 ticks=SDL_GetTicks();
         poll_launch(ticks);
         if(status_until && SDL_TICKS_PASSED(ticks,status_until)){
-            status=S_READY;status_until=0;dirty=true;
+            status_kind=0;status_until=0;dirty=true;
         }
         if(dirty){
             struct tm now;
@@ -227,7 +264,7 @@ int main(int argc,char **argv){
             if(start!=UINT32_MAX){LOG("present %u ms",SDL_GetTicks()-start);start=UINT32_MAX;}
         }
         SDL_Event e;
-        if(SDL_WaitEventTimeout(&e,status==S_START?16:1000)){
+        if(SDL_WaitEventTimeout(&e,status_kind==1?16:1000)){
             do{event(&e);}while(running && SDL_PollEvent(&e));
         }
     }

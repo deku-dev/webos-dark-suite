@@ -26,7 +26,7 @@ static void poll_monitor(void) {
     Json *d = local_http_json("GET", "/api/monitor", NULL, NULL, 3000);
     if (!d || !jbool(d, "ok")) {
         g_has_data = false;
-        snprintf(g_video, sizeof g_video, "Немає даних");
+        snprintf(g_video, sizeof g_video, "%s", T("Немає даних", "Нет данных", "No data"));
         if (d) json_object_put(d);
         g_dirty = true;
         return;
@@ -64,9 +64,11 @@ static void poll_monitor(void) {
             size_t l = strlen(out);
             snprintf(out + l, sizeof out - l, "%s%d FPS", l ? " · " : "", fps);
         }
-        snprintf(g_video, sizeof g_video, "%s", *out ? out : "Неактивний");
+        snprintf(g_video, sizeof g_video, "%s", *out ? out : T("Неактивний", "Неактивен", "Inactive"));
     } else {
-        snprintf(g_video, sizeof g_video, "%s", jbool(d, "videoKnown") ? "Неактивний" : "Немає даних");
+        snprintf(g_video, sizeof g_video, "%s",
+                 jbool(d, "videoKnown") ? T("Неактивний", "Неактивен", "Inactive")
+                                        : T("Немає даних", "Нет данных", "No data"));
     }
 
     json_object_put(d);
@@ -101,9 +103,9 @@ static void render(void) {
     // Section 1: CPU
     int y = CARD.y + 88;
     ui_rect(lx, y, bw, 1, 0x2a2c3c, 255);
-    ui_text("Процесор", 1, lx, y + 24, bw, -1, C_GREY);
-    if (!g_has_data) snprintf(buf, sizeof buf, "Немає даних");
-    else if (g_cpu < 0) snprintf(buf, sizeof buf, "Вимірюю…");
+    ui_text(T("Процесор", "Процессор", "CPU"), 1, lx, y + 24, bw, -1, C_GREY);
+    if (!g_has_data) snprintf(buf, sizeof buf, "%s", T("Немає даних", "Нет данных", "No data"));
+    else if (g_cpu < 0) snprintf(buf, sizeof buf, "%s", T("Вимірюю…", "Измеряю…", "Measuring…"));
     else snprintf(buf, sizeof buf, "%d %%", g_cpu);
     ui_text(buf, 2, lx, y + 58, bw, -1, C_WHITE);
     draw_bar(lx, y + 82, bw, 10, g_cpu >= 0 ? g_cpu : 0, 100);
@@ -111,8 +113,9 @@ static void render(void) {
     // Section 2: RAM
     y += 108;
     ui_rect(lx, y, bw, 1, 0x2a2c3c, 255);
-    ui_text("ОЗП · зайнято / усього", 1, lx, y + 24, bw, -1, C_GREY);
-    if (g_has_data && g_ram_total > 0) snprintf(buf, sizeof buf, "%d / %d МіБ", g_ram_used, g_ram_total);
+    ui_text(T("ОЗП · зайнято / усього", "ОЗУ · занято / всего", "RAM · used / total"), 1, lx, y + 24, bw, -1, C_GREY);
+    if (g_has_data && g_ram_total > 0)
+        snprintf(buf, sizeof buf, "%d / %d %s", g_ram_used, g_ram_total, T("МіБ", "МиБ", "MiB"));
     else snprintf(buf, sizeof buf, "—");
     ui_text(buf, 2, lx, y + 58, bw, -1, C_WHITE);
     draw_bar(lx, y + 82, bw, 10, g_ram_used, g_ram_total);
@@ -120,20 +123,22 @@ static void render(void) {
     // Section 3: Network
     y += 108;
     ui_rect(lx, y, bw, 1, 0x2a2c3c, 255);
-    ui_text("Мережа · Wi-Fi + Ethernet", 1, lx, y + 24, bw, -1, C_GREY);
-    if (!g_has_data) snprintf(buf, sizeof buf, "Немає даних");
-    else if (g_down < 0.0) snprintf(buf, sizeof buf, "Вимірюю…");
-    else snprintf(buf, sizeof buf, "↓ %.2f   ↑ %.2f Мбіт/с", g_down, g_up);
+    ui_text(T("Мережа · Wi-Fi + Ethernet", "Сеть · Wi-Fi + Ethernet", "Network · Wi-Fi + Ethernet"), 1, lx, y + 24, bw, -1, C_GREY);
+    if (!g_has_data) snprintf(buf, sizeof buf, "%s", T("Немає даних", "Нет данных", "No data"));
+    else if (g_down < 0.0) snprintf(buf, sizeof buf, "%s", T("Вимірюю…", "Измеряю…", "Measuring…"));
+    else snprintf(buf, sizeof buf, "↓ %.2f   ↑ %.2f %s", g_down, g_up, T("Мбіт/с", "Мбит/с", "Mbps"));
     ui_text(buf, 2, lx, y + 58, bw, -1, C_WHITE);
 
     // Section 4: Video Output
     y += 88;
     ui_rect(lx, y, bw, 1, 0x2a2c3c, 255);
-    ui_text("Відеовихід MAIN", 1, lx, y + 24, bw, -1, C_GREY);
+    ui_text(T("Відеовихід MAIN", "Видеовыход MAIN", "Video Output MAIN"), 1, lx, y + 24, bw, -1, C_GREY);
     ui_text(g_video, 2, lx, y + 58, bw, -1, C_WHITE);
 
     // Footer hint
-    const char *note = g_pinned ? "Закріплено · Назад — закрити" : "OK — закріпити · Назад — закрити";
+    const char *note = g_pinned
+        ? T("Закріплено · Назад — закрити", "Закреплено · Назад — закрыть", "Pinned · Back — close")
+        : T("OK — закріпити · Назад — закрити", "OK — закрепить · Назад — закрыть", "OK — pin · Back — close");
     ui_text(note, 0, lx, CARD.y + CARD.h - 26, bw, -1, C_LILAC);
 
     SDL_RenderPresent(g_ren);
@@ -187,6 +192,7 @@ int main(int argc, char **argv) {
     (void)argc; (void)argv;
     if (!ui_init(APP_ID, true)) return 1;
 
+    ui_fetch_lang();
     arm_timeout();
     poll_monitor();
     g_next_poll = SDL_GetTicks() + 1100;

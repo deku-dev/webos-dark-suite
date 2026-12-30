@@ -17,7 +17,38 @@ static int fontSizes[]={21,26,32,52};
 typedef struct {char *text;int font,w,h;SDL_Texture *t;Uint32 stamp;} Label;
 static Label cache[88];static Uint32 stamp;
 static int opacity=255;
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <sys/time.h>
+
+static int ui_lang = 0; // 0=uk, 1=ru, 2=en
+static inline const char *T(const char *uk, const char *ru, const char *en) {
+    return ui_lang == 1 ? ru : (ui_lang == 2 ? en : uk);
+}
+static void fetch_ui_lang(void) {
+    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0) return;
+    struct timeval tv = {0, 400000};
+    setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof tv);
+    setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof tv);
+    struct sockaddr_in a = {.sin_family = AF_INET, .sin_port = htons(18888), .sin_addr = {htonl(INADDR_LOOPBACK)}};
+    if (connect(fd, (struct sockaddr *)&a, sizeof a) == 0) {
+        const char *req = "GET /api/lang HTTP/1.1\r\nHost: 127.0.0.1:18888\r\nConnection: close\r\n\r\n";
+        if (send(fd, req, strlen(req), 0) > 0) {
+            char buf[512]; size_t tot = 0; ssize_t n;
+            while (tot + 1 < sizeof buf && (n = recv(fd, buf + tot, sizeof buf - 1 - tot, 0)) > 0) tot += (size_t)n;
+            if (tot > 0) {
+                buf[tot] = 0;
+                ui_lang = strstr(buf, "\"ru\"") ? 1 : strstr(buf, "\"en\"") ? 2 : 0;
+            }
+        }
+    }
+    close(fd);
+}
+
 static bool fonts_init(void){
+    fetch_ui_lang();
     if(TTF_Init())return false;
     for(int i=0;i<4;i++){
         fonts[i]=TTF_OpenFont(i>=2?"/usr/share/fonts/LG_Smart_UI-SemiBold.ttf":"/usr/share/fonts/LG_Smart_UI-Regular.ttf",fontSizes[i]);
@@ -88,11 +119,16 @@ static SDL_Rect tab_rect(int i){
 static void draw_library(void){
     char buf[512];
     SDL_SetRenderDrawColor(r,RGB(BG),255);SDL_RenderClear(r);
+    static const char *fl[3][4]={
+        {"Усі","Відео","Музика","Фото"},
+        {"Все","Видео","Музыка","Фото"},
+        {"All","Video","Music","Photos"}
+    };
     for(int i=0;i<6;i++){
         SDL_Rect b=tab_rect(i);
         bool active=i==filter+1;
         box(b.x,b.y,b.w,b.h,18,nav==i?WHITE:active?0x2c2a42:0x17171f);
-        const char *name=i==0?(volume()?str(volume(),"name"):"USB"):i==5?"Оновити":labels[i-1];
+        const char *name=i==0?(volume()?str(volume(),"name"):"USB"):i==5?T("Оновити","Обновить","Refresh"):fl[ui_lang][i-1];
         text(name,1,b.x+b.w/2,b.y+32,b.w-36,0,nav==i?INK:active?LILAC:WHITE);
     }
     clock_text(90);
@@ -100,17 +136,17 @@ static void draw_library(void){
     const char *root=str(volume(),"path");
     bool home=!*path||!strcmp(path,root);
     text(home?"DARK PLAYER   /   USB":!strncmp(path,"/tmp/usb/",9)?path+9:path,0,92,173,1620,-1,LILAC);
-    text(home?"Медіатека":basename_of(path),3,90,225,1460,-1,WHITE);
+    text(home?T("Медіатека","Медиатека","Library"):basename_of(path),3,90,225,1460,-1,WHITE);
     snprintf(buf,sizeof buf,"%d   /   %d",total?selected+1:0,total);
     text(buf,1,1826,228,300,1,GREY);
-    if(!total)text(volume()?"Немає файлів для цього фільтра":"Під’єднай USB-накопичувач і натисни «Оновити»",2,960,560,1600,0,GREY);
+    if(!total)text(volume()?T("Немає файлів для цього фільтра","Нет файлов для этого фильтра","No files for this filter"):T("Під’єднай USB-накопичувач і натисни «Оновити»","Подключите USB-накопитель и нажмите «Обновить»","Connect a USB drive and press Refresh"),2,960,560,1600,0,GREY);
     for(int i=top;i<top+7 && i<total;i++){
         Json *j=entry(i);int y=282+(i-top)*94;
         bool on=i==selected&&nav<0,dir=kind(j,"dir");
         int fg=on?INK:WHITE,muted=on?0x4b4e62:GREY;
         box(90,y,1716,84,15,on?WHITE:0x15151d);
         box(113,y+17,96,50,12,on?0x292936:0x272733);
-        text(dir?"ТЕКА":str(j,"ext"),0,161,y+42,87,0,on?WHITE:LILAC);
+        text(dir?T("ТЕКА","ПАПКА","DIR"):str(j,"ext"),0,161,y+42,87,0,on?WHITE:LILAC);
         text(str(j,"name"),1,238,y+42,1060,-1,fg);
         if(dir)text("›",3,1768,y+40,70,1,muted);
         else{
@@ -122,8 +158,8 @@ static void draw_library(void){
             }
             if(*str(j,"sub"))text("CC",0,1526,y+42,60,0,muted);
             double mb=num(j,"size")/1048576.;
-            if(mb>=1024)snprintf(buf,sizeof buf,"%.2f ГБ",mb/1024.);
-            else snprintf(buf,sizeof buf,"%.1f МБ",mb);
+            if(mb>=1024)snprintf(buf,sizeof buf,"%.2f %s",mb/1024.,T("ГБ","ГБ","GB"));
+            else snprintf(buf,sizeof buf,"%.1f %s",mb,T("МБ","МБ","MB"));
             text(buf,0,1770,y+42,188,1,muted);
         }
     }
@@ -133,8 +169,10 @@ static void draw_library(void){
         fill(1824,282+(648-h)*top/(total-7),5,h,0xb2b2c6,255);
     }
     fill(90,968,1740,1,0x343442,255);
-    text("OK   Відкрити         Назад   Вгору / Додому         1–4   Фільтри",0,90,1010,1320,-1,GREY);
-    text("0    /    Кіно онлайн",0,1830,1010,370,1,GREY);
+    text(T("OK   Відкрити         Назад   Вгору / Додому         1–4   Фільтри",
+           "OK   Открыть         Назад   Вверх / Домой         1–4   Фильтры",
+           "OK   Open         Back   Up / Home         1–4   Filters"),0,90,1010,1320,-1,GREY);
+    text(T("0    /    Кіно онлайн","0    /    Кино онлайн","0    /    Online Cinema"),0,1830,1010,370,1,GREY);
 }
 static void toast(void){
     if(noticeEnd && !SDL_TICKS_PASSED(SDL_GetTicks(),noticeEnd)){

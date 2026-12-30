@@ -10,6 +10,7 @@ use std::{
     time::{Duration, Instant},
 };
 mod hls;
+mod i18n;
 mod monitor;
 mod pointer;
 mod remote;
@@ -231,6 +232,10 @@ fn handle(mut t: TcpStream, local: bool) -> io::Result<()> {
     let mut mime = "application/json; charset=utf-8";
     let result = match path {
         "/api/monitor" | "/r/monitor" if r.method == "GET" => monitor::read(),
+        "/api/lang" | "/r/lang" if r.method == "GET" => Ok(json!({"ok":true,"lang":i18n::current_str()})),
+        "/api/lang" | "/r/lang" if r.method == "POST" => {
+            i18n::set(s(&r.body["lang"])).map(|lang| json!({"ok":true,"lang":lang}))
+        }
         "/api/health" => Ok(json!({"ok":true})),
         "/r/drives" | "/api/drives" => Ok(usb::drives()),
         "/r/list" | "/api/list" => usb::list(&r.q("path")),
@@ -265,6 +270,7 @@ fn handle(mut t: TcpStream, local: bool) -> io::Result<()> {
 }
 fn main() -> io::Result<()> {
     let test = std::env::args().nth(1).as_deref() == Some("--check");
+    i18n::init();
     let api = TcpListener::bind(if test {
         "127.0.0.1:19888"
     } else {
